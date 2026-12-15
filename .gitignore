@@ -1,0 +1,49 @@
+# Environment & secret files (NEVER commit)
+.env
+.env.*
+!.env.example
+*.local
+service-account.json
+*service-account*.json
+*firebase-adminsdk*.json
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Runtime / CMS temp uploads & logs
+tmp/
+temp/
+logs/
+*.log
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.sw?
+*.swo
