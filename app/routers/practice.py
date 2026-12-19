@@ -28,6 +28,11 @@ from app.services.curriculum_service import (
     get_track_metadata,
 )
 from app.services.identity_service import AuthenticatedUser, FirebaseIdentity
+from app.services.ai_question_generator import (
+    AIConfigurationError,
+    AIProviderError,
+    AIRateLimitError,
+)
 from app.services.practice_service import (
     PracticeDifficulty,
     PracticeDuplicateSubmissionError,
@@ -125,6 +130,39 @@ class BulkImportQuestionsRequest(BaseModel):
     questions: list[dict[str, Any]] = Field(min_length=1, max_length=250)
 
 
+class TopicPracticeTargetsRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    curriculum_id: CurriculumTrackId
+    easy_target: int = Field(default=10, ge=0, le=50)
+    medium_target: int = Field(default=10, ge=0, le=50)
+    hard_target: int = Field(default=5, ge=0, le=50)
+
+
+class AIGenerateQuestionsRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    curriculum_id: CurriculumTrackId
+    topic_id: str = Field(min_length=3, max_length=120)
+    easy_count: int | None = Field(default=None, ge=0, le=50)
+    medium_count: int | None = Field(default=None, ge=0, le=50)
+    hard_count: int | None = Field(default=None, ge=0, le=50)
+    respect_targets: bool = True
+    save_as_drafts: bool = False
+    reference_material: str | None = Field(default=None, max_length=8000)
+    source_citation: str | None = Field(default=None, max_length=500)
+    idempotency_key: str | None = Field(default=None, max_length=120)
+
+
+class AISaveDraftsRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    curriculum_id: CurriculumTrackId
+    topic_id: str = Field(min_length=3, max_length=120)
+    job_id: str | None = Field(default=None, max_length=120)
+    questions: list[dict[str, Any]] = Field(min_length=1, max_length=50)
+
+
 # ------------------------------------------------------------------
 # Helpers & Error Mapping
 # ------------------------------------------------------------------
@@ -158,6 +196,21 @@ def _require_verified_student_with_track(
 
 
 def _map_practice_exception(exc: Exception) -> HTTPException:
+    if isinstance(exc, AIConfigurationError):
+        return HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail={"code": exc.code, "message": str(exc)},
+        )
+    if isinstance(exc, AIRateLimitError):
+        return HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail={"code": exc.code, "message": str(exc)},
+        )
+    if isinstance(exc, AIProviderError):
+        return HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail={"code": exc.code, "message": str(exc)},
+        )
     if isinstance(exc, CMSSelfApprovalForbiddenError):
         return HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -410,6 +463,47 @@ async def create_admin_question(
         raise _map_practice_exception(exc) from exc
 
 
+@router.get("/api/admin/cms/questions/overview")
+async def get_admin_topic_question_overview(
+    curriculum_id: CurriculumTrackId,
+    admin_user: Annotated[AuthenticatedUser, Depends(require_admin_user)],
+    practice_service: Annotated[PracticeService, Depends(get_practice_service)],
+    semester: Literal[1, 2, 3, 4] | None = Query(default=None),
+    subject_id: str | None = Query(default=None),
+    topic_id: str | None = Query(default=None),
+):
+    """Return topic-level AI draft, faculty draft, published, and target counts."""
+    try:
+        return await practice_service.get_topic_question_overview(
+            curriculum_id=curriculum_id,
+            semester=semester,
+            subject_id=subject_id,
+            topic_id=topic_id,
+        )
+    except Exception as exc:
+        raise _map_practice_exception(exc) from exc
+
+
+@router.get("/api/admin/cms/questions/ai/jobs")
+async def list_admin_ai_generation_jobs(
+    curriculum_id: CurriculumTrackId,
+    admin_user: Annotated[AuthenticatedUser, Depends(require_admin_user)],
+    practice_service: Annotated[PracticeService, Depends(get_practice_service)],
+    topic_id: str | None = Query(default=None),
+    limit: int = Query(default=20, ge=1, le=50),
+):
+    """List recent AI question generation job runs for audit and retry tracking."""
+    try:
+        jobs = await practice_service.list_ai_generation_jobs(
+            curriculum_id=curriculum_id,
+            topic_id=topic_id,
+            limit=limit,
+        )
+        return {"curriculum_id": curriculum_id, "jobs": jobs}
+    except Exception as exc:
+        raise _map_practice_exception(exc) from exc
+
+
 @router.get("/api/admin/cms/questions/{question_id}")
 async def get_admin_question_workspace(
     question_id: str,
@@ -572,5 +666,75 @@ async def import_admin_questions_json(
         return result
     except HTTPException:
         raise
+    except Exception as exc:
+        raise _map_practice_exception(exc) from exc
+
+
+# ------------------------------------------------------------------
+# Admin AI-First Question Generation & Topic Targets (Admin only)
+# ------------------------------------------------------------------
+
+
+@router.put("/api/admin/cms/topics/{topic_id}/practice-targets")
+async def update_admin_topic_practice_targets(
+    topic_id: str,
+    payload: TopicPracticeTargetsRequest,
+    admin_user: Annotated[AuthenticatedUser, Depends(require_admin_user)],
+    practice_service: Annotated[PracticeService, Depends(get_practice_service)],
+):
+    """Configure per-topic Easy/Medium/Hard MCQ generation targets."""
+    try:
+        return await practice_service.update_topic_generation_targets(
+            curriculum_id=payload.curriculum_id,
+            topic_id=topic_id,
+            easy_target=payload.easy_target,
+            medium_target=payload.medium_target,
+            hard_target=payload.hard_target,
+            actor_uid=admin_user.firebase_uid,
+        )
+    except Exception as exc:
+        raise _map_practice_exception(exc) from exc
+
+
+@router.post("/api/admin/cms/questions/ai/generate")
+async def generate_admin_ai_questions(
+    payload: AIGenerateQuestionsRequest,
+    admin_user: Annotated[AuthenticatedUser, Depends(require_admin_user)],
+    practice_service: Annotated[PracticeService, Depends(get_practice_service)],
+):
+    """Generate missing B.Pharm MCQs for a topic via Gemini strictly as drafts or preview."""
+    try:
+        return await practice_service.generate_ai_questions_for_topic(
+            curriculum_id=payload.curriculum_id,
+            topic_id=payload.topic_id,
+            actor_uid=admin_user.firebase_uid,
+            easy_count=payload.easy_count,
+            medium_count=payload.medium_count,
+            hard_count=payload.hard_count,
+            respect_targets=payload.respect_targets,
+            save_as_drafts=payload.save_as_drafts,
+            reference_material=payload.reference_material,
+            source_citation=payload.source_citation,
+            idempotency_key=payload.idempotency_key,
+        )
+    except Exception as exc:
+        raise _map_practice_exception(exc) from exc
+
+
+@router.post("/api/admin/cms/questions/ai/save-drafts")
+async def save_admin_ai_question_drafts(
+    payload: AISaveDraftsRequest,
+    admin_user: Annotated[AuthenticatedUser, Depends(require_admin_user)],
+    practice_service: Annotated[PracticeService, Depends(get_practice_service)],
+):
+    """Idempotently save previewed AI-generated questions strictly as unreviewed drafts."""
+    try:
+        return await practice_service.save_ai_generated_drafts(
+            curriculum_id=payload.curriculum_id,
+            topic_id=payload.topic_id,
+            questions=payload.questions,
+            actor_uid=admin_user.firebase_uid,
+            job_id=payload.job_id,
+        )
     except Exception as exc:
         raise _map_practice_exception(exc) from exc

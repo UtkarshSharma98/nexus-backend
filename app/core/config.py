@@ -53,6 +53,21 @@ class Settings(BaseSettings):
 
     # Gemini AI
     gemini_api_key: str = Field(default="", alias="GEMINI_API_KEY")
+    gemini_question_model: str = Field(
+        default="gemini-2.5-flash", alias="GEMINI_QUESTION_MODEL"
+    )
+    ai_question_batch_size: int = Field(
+        default=5, ge=1, le=10, alias="AI_QUESTION_BATCH_SIZE"
+    )
+    ai_question_max_per_request: int = Field(
+        default=25, ge=1, le=50, alias="AI_QUESTION_MAX_PER_REQUEST"
+    )
+    ai_question_rate_limit_window_seconds: int = Field(
+        default=300, ge=10, le=86400, alias="AI_QUESTION_RATE_LIMIT_WINDOW_SECONDS"
+    )
+    ai_question_rate_limit_max_calls: int = Field(
+        default=10, ge=1, le=100, alias="AI_QUESTION_RATE_LIMIT_MAX_CALLS"
+    )
 
     # Email OTP (Gmail SMTP)
     email_provider: str = Field(default="gmail_smtp", alias="EMAIL_PROVIDER")

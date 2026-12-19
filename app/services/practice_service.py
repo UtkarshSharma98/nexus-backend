@@ -31,7 +31,18 @@ from app.services.cms_service import (
     validate_curriculum_track,
     validate_semester_number,
 )
-from app.services.curriculum_service import CurriculumTrackId
+from app.services.ai_question_generator import (
+    AIConfigurationError,
+    AIProviderError,
+    AIQuestionGenerator,
+    AIRateLimitError,
+    _sanitize_source_reference,
+    build_topic_grounding_context,
+    is_near_duplicate_stem,
+    normalize_stem_text,
+    stem_sha256,
+)
+from app.services.curriculum_service import CurriculumTrackId, get_track_metadata
 from app.services.db_service import DatabaseDuplicateKeyError, MongoCollectionService
 
 logger = logging.getLogger("uv_edtech.practice")
@@ -46,6 +57,11 @@ _VALID_OPTION_KEYS: tuple[PracticeOptionKey, ...] = ("A", "B", "C", "D")
 _VALID_DIFFICULTIES = frozenset({"easy", "medium", "hard"})
 _VALID_SOURCE_TYPES = frozenset({"faculty", "ai_generated"})
 _SUBMISSION_LEASE_SECONDS = 30
+DEFAULT_TOPIC_TARGETS: dict[PracticeDifficulty, int] = {
+    "easy": 10,
+    "medium": 10,
+    "hard": 5,
+}
 
 
 def _as_utc(value: Any) -> datetime | None:
@@ -177,6 +193,7 @@ class PracticeService:
         database: AsyncDatabase | None = None,
         *,
         allow_self_approval: bool | None = None,
+        gemini_client: Any = None,
     ) -> None:
         self._database = database
         settings = get_settings()
@@ -191,6 +208,10 @@ class PracticeService:
         self._sessions = MongoCollectionService("practice_sessions", database=database)
         self._attempts = MongoCollectionService("practice_attempts", database=database)
         self._responses = MongoCollectionService("practice_responses", database=database)
+        self._targets = MongoCollectionService("practice_topic_targets", database=database)
+        self._generation_jobs = MongoCollectionService(
+            "practice_generation_jobs", database=database
+        )
 
         # Existing curriculum CMS collections (read-only hierarchy & shared review trail)
         self._subjects = MongoCollectionService("curriculum_subjects", database=database)
@@ -201,6 +222,8 @@ class PracticeService:
         self._topic_versions = MongoCollectionService(
             "curriculum_content_versions", database=database
         )
+        self._sources = MongoCollectionService("curriculum_sources", database=database)
+        self._ai_generator = AIQuestionGenerator(gemini_client=gemini_client)
 
     @staticmethod
     def _strip_mongo_id(doc: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -397,6 +420,63 @@ class PracticeService:
             if isinstance(source_page, int) and not isinstance(source_page, bool)
             else _clean_optional_text(str(source_page) if source_page is not None else None)
         )
+
+        # Prevent duplicate normalized question stems in the same active topic
+        existing_hashes, _, _ = await self._load_topic_stem_index(
+            curriculum_id=track_id,
+            topic_id=topic["topic_id"],
+        )
+        candidate_hash = stem_sha256(content.stem)
+        if candidate_hash in existing_hashes:
+            raise CMSConflictError(
+                "A non-archived question with an identical stem already exists in this topic."
+            )
+
+        return await self._insert_question_draft_record(
+            curriculum_id=track_id,
+            subject=subject,
+            unit=unit,
+            topic=topic,
+            content=content,
+            difficulty=norm_difficulty,
+            source_type=norm_source,
+            source_document=_clean_optional_text(source_document) or topic.get("source_document"),
+            source_page=clean_page or topic.get("source_page"),
+            source_url=clean_url or topic.get("source_url"),
+            source_attribution=_clean_optional_text(source_attribution),
+            ai_model=_clean_optional_text(ai_model) if norm_source == "ai_generated" else None,
+            tags=_normalize_tags(tags),
+            actor_uid=actor_uid,
+            change_summary=(
+                "Initial AI-generated question draft"
+                if norm_source == "ai_generated"
+                else "Initial faculty question draft"
+            ),
+        )
+
+    async def _insert_question_draft_record(
+        self,
+        *,
+        curriculum_id: CurriculumTrackId,
+        subject: dict[str, Any],
+        unit: dict[str, Any],
+        topic: dict[str, Any],
+        content: QuestionContentPayload,
+        difficulty: PracticeDifficulty,
+        source_type: PracticeQuestionSource,
+        source_document: str | None,
+        source_page: str | None,
+        source_url: str | None,
+        source_attribution: str | None,
+        ai_model: str | None,
+        tags: list[str],
+        actor_uid: str,
+        change_summary: str,
+        distractor_rationales: dict[str, str] | None = None,
+        source_grounding_status: str | None = None,
+        source_review_required: bool = False,
+        generation_job_id: str | None = None,
+    ) -> dict[str, Any]:
         now = datetime.now(timezone.utc)
         question_id = f"qst_{uuid.uuid4().hex[:12]}"
         version_id = f"qver_{uuid.uuid4().hex[:12]}"
@@ -404,7 +484,7 @@ class PracticeService:
         version_doc = self._build_question_version_doc(
             version_id=version_id,
             question_id=question_id,
-            curriculum_id=track_id,
+            curriculum_id=curriculum_id,
             semester=int(subject["semester"]),
             subject_id=subject["subject_id"],
             unit_id=unit["unit_id"],
@@ -412,29 +492,28 @@ class PracticeService:
             version_number=1,
             content=content,
             author_uid=actor_uid,
-            change_summary=(
-                "Initial AI-generated question draft"
-                if norm_source == "ai_generated"
-                else "Initial faculty question draft"
-            ),
+            change_summary=change_summary,
             now=now,
         )
+        if distractor_rationales:
+            version_doc["distractor_rationales"] = dict(distractor_rationales)
 
-        question_doc = {
+        question_doc: dict[str, Any] = {
             "question_id": question_id,
-            "curriculum_id": track_id,
+            "curriculum_id": curriculum_id,
             "semester": int(subject["semester"]),
             "subject_id": subject["subject_id"],
             "unit_id": unit["unit_id"],
             "topic_id": topic["topic_id"],
-            "difficulty": norm_difficulty,
-            "source_type": norm_source,
-            "source_document": _clean_optional_text(source_document) or topic.get("source_document"),
-            "source_page": clean_page or topic.get("source_page"),
-            "source_url": clean_url or topic.get("source_url"),
-            "source_attribution": _clean_optional_text(source_attribution),
-            "ai_model": _clean_optional_text(ai_model) if norm_source == "ai_generated" else None,
-            "tags": _normalize_tags(tags),
+            "difficulty": difficulty,
+            "source_type": source_type,
+            "stem_hash": stem_sha256(content.stem),
+            "source_document": source_document,
+            "source_page": source_page,
+            "source_url": source_url,
+            "source_attribution": source_attribution,
+            "ai_model": ai_model,
+            "tags": tags,
             "archived": False,
             # Always start as draft with no published version (never auto-publish AI or faculty items)
             "current_version_id": version_id,
@@ -445,6 +524,13 @@ class PracticeService:
             "created_at": now,
             "updated_at": now,
         }
+        if source_type == "ai_generated":
+            question_doc["source_grounding_status"] = (
+                source_grounding_status or "needs_source_review"
+            )
+            question_doc["source_review_required"] = bool(source_review_required)
+            if generation_job_id:
+                question_doc["generation_job_id"] = generation_job_id
 
         try:
             await self._questions.insert_one(question_doc)
@@ -523,6 +609,7 @@ class PracticeService:
             limit=1,
         )
         latest = latest_versions[0] if latest_versions else None
+        q_updates["stem_hash"] = stem_sha256(content.stem)
         created_new = False
 
         if latest is not None and latest.get("review_status") in ("draft", "revision_requested"):
@@ -1232,6 +1319,897 @@ class PracticeService:
             "errors": errors,
             "preview": preview_items[:30],
         }
+
+    # ------------------------------------------------------------------
+    # AI-First Question Generation, Topic Targets & Overview (Draft-Gated)
+    # ------------------------------------------------------------------
+
+    async def _load_topic_stem_index(
+        self,
+        *,
+        curriculum_id: CurriculumTrackId,
+        topic_id: str,
+    ) -> tuple[set[str], list[str], list[str]]:
+        questions = await self._questions.find_many(
+            {"curriculum_id": curriculum_id, "topic_id": topic_id},
+            limit=1000,
+        )
+        active_qs = [q for q in questions if not q.get("archived")]
+        if not active_qs:
+            return set(), [], []
+
+        versions = await self._versions.find_many(
+            {"curriculum_id": curriculum_id, "topic_id": topic_id},
+            limit=2000,
+        )
+        ver_by_id = {v["version_id"]: v for v in versions}
+        hashes: set[str] = set()
+        norms: list[str] = []
+        raw_stems: list[str] = []
+        for q in active_qs:
+            ver = ver_by_id.get(q.get("current_version_id") or "")
+            stem_txt = ver.get("stem", "") if ver else ""
+            if q.get("stem_hash"):
+                hashes.add(str(q["stem_hash"]))
+            if stem_txt:
+                hashes.add(stem_sha256(stem_txt))
+                norms.append(normalize_stem_text(stem_txt))
+                raw_stems.append(stem_txt)
+        return hashes, norms, raw_stems
+
+    @staticmethod
+    def _resolve_target_map(target_doc: dict[str, Any] | None) -> dict[str, int]:
+        easy = int((target_doc or {}).get("easy_target", DEFAULT_TOPIC_TARGETS["easy"]))
+        medium = int((target_doc or {}).get("medium_target", DEFAULT_TOPIC_TARGETS["medium"]))
+        hard = int((target_doc or {}).get("hard_target", DEFAULT_TOPIC_TARGETS["hard"]))
+        return {
+            "easy": max(0, easy),
+            "medium": max(0, medium),
+            "hard": max(0, hard),
+            "total": max(0, easy) + max(0, medium) + max(0, hard),
+        }
+
+    def _summarize_topic_overview_item(
+        self,
+        *,
+        topic: dict[str, Any],
+        subject: dict[str, Any],
+        unit: dict[str, Any],
+        topic_questions: list[dict[str, Any]],
+        target_doc: dict[str, Any] | None,
+        has_grounding_material: bool,
+    ) -> dict[str, Any]:
+        target = self._resolve_target_map(target_doc)
+        ai_draft_count = 0
+        faculty_draft_count = 0
+        published_count = 0
+        ai_published_count = 0
+        faculty_published_count = 0
+        source_review_pending_count = 0
+        eligible_by_diff: dict[str, int] = {"easy": 0, "medium": 0, "hard": 0}
+        published_by_diff: dict[str, int] = {"easy": 0, "medium": 0, "hard": 0}
+
+        for q in topic_questions:
+            if q.get("archived"):
+                continue
+            status = q.get("current_review_status")
+            diff = q.get("difficulty", "medium")
+            src = q.get("source_type", "faculty")
+            is_pub = bool(q.get("published_version_id")) and status == "published"
+
+            if is_pub:
+                published_count += 1
+                if src == "ai_generated":
+                    ai_published_count += 1
+                else:
+                    faculty_published_count += 1
+                if diff in published_by_diff:
+                    published_by_diff[diff] += 1
+            elif status != "rejected":
+                if src == "ai_generated":
+                    ai_draft_count += 1
+                    if q.get("source_review_required"):
+                        source_review_pending_count += 1
+                else:
+                    faculty_draft_count += 1
+
+            if status != "rejected" and diff in eligible_by_diff:
+                eligible_by_diff[diff] += 1
+
+        missing_easy = max(0, target["easy"] - eligible_by_diff["easy"])
+        missing_medium = max(0, target["medium"] - eligible_by_diff["medium"])
+        missing_hard = max(0, target["hard"] - eligible_by_diff["hard"])
+        missing = {
+            "easy": missing_easy,
+            "medium": missing_medium,
+            "hard": missing_hard,
+            "total": missing_easy + missing_medium + missing_hard,
+        }
+
+        return {
+            "curriculum_id": topic["curriculum_id"],
+            "semester": int(subject["semester"]),
+            "subject_id": subject["subject_id"],
+            "subject_code": subject.get("code"),
+            "subject_name": subject["name"],
+            "unit_id": unit["unit_id"],
+            "unit_title": unit["title"],
+            "topic_id": topic["topic_id"],
+            "topic_title": topic["title"],
+            "ai_draft_count": ai_draft_count,
+            "faculty_draft_count": faculty_draft_count,
+            "published_count": published_count,
+            "ai_published_count": ai_published_count,
+            "faculty_published_count": faculty_published_count,
+            "total_eligible_count": sum(eligible_by_diff.values()),
+            "eligible_by_difficulty": eligible_by_diff,
+            "published_by_difficulty": published_by_diff,
+            "target": target,
+            "has_custom_target": target_doc is not None,
+            "missing": missing,
+            "source_review_pending_count": source_review_pending_count,
+            "grounding_status": "grounded" if has_grounding_material else "needs_source_review",
+        }
+
+    async def get_topic_question_overview(
+        self,
+        *,
+        curriculum_id: CurriculumTrackId,
+        semester: int | None = None,
+        subject_id: str | None = None,
+        topic_id: str | None = None,
+    ) -> dict[str, Any]:
+        track_id = validate_curriculum_track(curriculum_id)
+        if semester is not None:
+            validate_semester_number(semester)
+
+        subjects = await self._subjects.find_many({"curriculum_id": track_id}, limit=500)
+        units = await self._units.find_many({"curriculum_id": track_id}, limit=1500)
+        topics = await self._topics.find_many({"curriculum_id": track_id}, limit=3000)
+        questions = await self._questions.find_many({"curriculum_id": track_id}, limit=5000)
+        targets = await self._targets.find_many({"curriculum_id": track_id}, limit=3000)
+        topic_vers = await self._topic_versions.find_many(
+            {"curriculum_id": track_id, "review_status": "published"},
+            limit=3000,
+        )
+        sources = await self._sources.find_many({"curriculum_id": track_id}, limit=500)
+
+        sub_by_id = {s["subject_id"]: s for s in subjects if not s.get("archived")}
+        unit_by_id = {u["unit_id"]: u for u in units if not u.get("archived")}
+        target_by_topic = {t["topic_id"]: t for t in targets}
+        qs_by_topic: dict[str, list[dict[str, Any]]] = {}
+        for q in questions:
+            if not q.get("archived"):
+                qs_by_topic.setdefault(q["topic_id"], []).append(q)
+
+        grounded_topic_ids: set[str] = {
+            v["topic_id"]
+            for v in topic_vers
+            if isinstance(v.get("content"), dict) and any(v["content"].values())
+        }
+        usable_sources = [
+            s
+            for s in sources
+            if s.get("extraction_status") != "stored_unextracted"
+            and (s.get("extracted_text") or s.get("citation"))
+        ]
+        has_track_sources = any(not s.get("topic_id") for s in usable_sources)
+        for s in usable_sources:
+            if s.get("topic_id"):
+                grounded_topic_ids.add(str(s["topic_id"]))
+
+        items: list[dict[str, Any]] = []
+        for topic in topics:
+            if topic.get("archived") or topic.get("current_review_status") in ("archived", "rejected"):
+                continue
+            if topic_id and topic["topic_id"] != topic_id.strip():
+                continue
+            sub = sub_by_id.get(topic["subject_id"])
+            unit = unit_by_id.get(topic["unit_id"])
+            if sub is None or unit is None:
+                continue
+            if semester is not None and int(sub["semester"]) != semester:
+                continue
+            if subject_id and sub["subject_id"] != subject_id.strip():
+                continue
+            items.append(
+                self._summarize_topic_overview_item(
+                    topic=topic,
+                    subject=sub,
+                    unit=unit,
+                    topic_questions=qs_by_topic.get(topic["topic_id"], []),
+                    target_doc=target_by_topic.get(topic["topic_id"]),
+                    has_grounding_material=(
+                        topic["topic_id"] in grounded_topic_ids or has_track_sources
+                    ),
+                )
+            )
+
+        items.sort(
+            key=lambda x: (
+                x["semester"],
+                x.get("subject_code") or x["subject_name"],
+                x["unit_title"],
+                x["topic_title"],
+            )
+        )
+        return {
+            "curriculum_id": track_id,
+            "default_targets": {**DEFAULT_TOPIC_TARGETS, "total": sum(DEFAULT_TOPIC_TARGETS.values())},
+            "topics": items,
+            "summary": {
+                "topic_count": len(items),
+                "ai_draft_count": sum(i["ai_draft_count"] for i in items),
+                "faculty_draft_count": sum(i["faculty_draft_count"] for i in items),
+                "published_count": sum(i["published_count"] for i in items),
+                "total_missing": sum(i["missing"]["total"] for i in items),
+            },
+        }
+
+    async def update_topic_generation_targets(
+        self,
+        *,
+        curriculum_id: CurriculumTrackId,
+        topic_id: str,
+        easy_target: int,
+        medium_target: int,
+        hard_target: int,
+        actor_uid: str,
+    ) -> dict[str, Any]:
+        track_id = validate_curriculum_track(curriculum_id)
+        for label, val in (("easy", easy_target), ("medium", medium_target), ("hard", hard_target)):
+            if val < 0 or val > 50:
+                raise CMSValidationError(f"{label} target must be between 0 and 50.")
+        if (easy_target + medium_target + hard_target) < 1 or (
+            easy_target + medium_target + hard_target
+        ) > 100:
+            raise CMSValidationError("Total topic MCQ target must be between 1 and 100.")
+
+        subject, unit, topic = await self._resolve_valid_topic_hierarchy(
+            curriculum_id=track_id,
+            topic_id=topic_id,
+        )
+        now = datetime.now(timezone.utc)
+        existing = await self._targets.find_one(
+            {"curriculum_id": track_id, "topic_id": topic["topic_id"]}
+        )
+        if existing is None:
+            await self._targets.insert_one(
+                {
+                    "target_id": f"ptgt_{uuid.uuid4().hex[:12]}",
+                    "curriculum_id": track_id,
+                    "topic_id": topic["topic_id"],
+                    "easy_target": int(easy_target),
+                    "medium_target": int(medium_target),
+                    "hard_target": int(hard_target),
+                    "updated_by_uid": actor_uid,
+                    "created_at": now,
+                    "updated_at": now,
+                }
+            )
+        else:
+            await self._targets.find_one_and_update(
+                {"curriculum_id": track_id, "topic_id": topic["topic_id"]},
+                {
+                    "$set": {
+                        "easy_target": int(easy_target),
+                        "medium_target": int(medium_target),
+                        "hard_target": int(hard_target),
+                        "updated_by_uid": actor_uid,
+                        "updated_at": now,
+                    }
+                },
+                return_document=ReturnDocument.AFTER,
+            )
+
+        overview = await self.get_topic_question_overview(
+            curriculum_id=track_id,
+            topic_id=topic["topic_id"],
+        )
+        return {
+            "topic_overview": overview["topics"][0],
+            "subject_id": subject["subject_id"],
+            "unit_id": unit["unit_id"],
+        }
+
+    async def _build_topic_grounding(
+        self,
+        *,
+        track_id: CurriculumTrackId,
+        subject: dict[str, Any],
+        unit: dict[str, Any],
+        topic: dict[str, Any],
+        reference_material: str | None = None,
+        source_citation: str | None = None,
+    ):
+        pub_topic_vers = await self._topic_versions.find_many(
+            {
+                "curriculum_id": track_id,
+                "topic_id": topic["topic_id"],
+                "review_status": "published",
+            },
+            limit=5,
+        )
+        pub_ver = pub_topic_vers[0] if pub_topic_vers else None
+        all_sources = await self._sources.find_many({"curriculum_id": track_id}, limit=100)
+        topic_sources = [
+            s for s in all_sources if s.get("topic_id") in (topic["topic_id"], None)
+        ]
+        track_meta = get_track_metadata(track_id)
+        track_label = track_meta.title if track_meta else track_id
+        return build_topic_grounding_context(
+            curriculum_id=track_id,
+            curriculum_label=track_label,
+            subject=subject,
+            unit=unit,
+            topic=topic,
+            published_content_version=pub_ver,
+            registered_sources=topic_sources,
+            admin_reference_material=reference_material,
+            admin_source_citation=source_citation,
+        )
+
+    async def _enforce_ai_generation_rate_limit(self, actor_uid: str, now: datetime) -> None:
+        settings = get_settings()
+        window_start = now - timedelta(seconds=settings.ai_question_rate_limit_window_seconds)
+        recent_jobs = await self._generation_jobs.find_many(
+            {"actor_uid": actor_uid},
+            limit=200,
+        )
+        active_calls = 0
+        for job in recent_jobs:
+            if int(job.get("api_calls_made", 0)) <= 0:
+                continue
+            created = _as_utc(job.get("created_at"))
+            if created is not None and created >= window_start:
+                active_calls += 1
+        if active_calls >= settings.ai_question_rate_limit_max_calls:
+            raise AIRateLimitError(
+                f"AI generation rate limit reached ({settings.ai_question_rate_limit_max_calls} "
+                f"generation runs per {settings.ai_question_rate_limit_window_seconds}s). "
+                "Wait briefly before starting another run."
+            )
+
+    async def generate_ai_questions_for_topic(
+        self,
+        *,
+        curriculum_id: CurriculumTrackId,
+        topic_id: str,
+        actor_uid: str,
+        easy_count: int | None = None,
+        medium_count: int | None = None,
+        hard_count: int | None = None,
+        respect_targets: bool = True,
+        save_as_drafts: bool = False,
+        reference_material: str | None = None,
+        source_citation: str | None = None,
+        idempotency_key: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        Generate B.Pharm MCQs in controlled batches via Gemini.
+        Always saves/returns drafts only (never auto-publishes), checks existing
+        topic targets/counts so missing quantities are filled without repeating
+        already-satisfied quotas, and handles partial batch failures safely.
+        """
+        track_id = validate_curriculum_track(curriculum_id)
+        subject, unit, topic = await self._resolve_valid_topic_hierarchy(
+            curriculum_id=track_id,
+            topic_id=topic_id,
+        )
+        settings = get_settings()
+        now = datetime.now(timezone.utc)
+        clean_idem = _clean_optional_text(idempotency_key)
+
+        if clean_idem:
+            prior_jobs = await self._generation_jobs.find_many(
+                {"curriculum_id": track_id, "topic_id": topic["topic_id"]},
+                limit=100,
+            )
+            for pj in prior_jobs:
+                if (
+                    pj.get("idempotency_key") == clean_idem
+                    and pj.get("status") in ("previewed", "saved", "target_already_met")
+                ):
+                    overview_now = await self.get_topic_question_overview(
+                        curriculum_id=track_id,
+                        topic_id=topic["topic_id"],
+                    )
+                    return {
+                        **self._strip_mongo_id(pj),
+                        "deduplicated_job": True,
+                        "topic_overview": overview_now["topics"][0],
+                    }
+
+        overview_before = await self.get_topic_question_overview(
+            curriculum_id=track_id,
+            topic_id=topic["topic_id"],
+        )
+        topic_stats = overview_before["topics"][0]
+        missing = topic_stats["missing"]
+
+        raw_req = {"easy": easy_count, "medium": medium_count, "hard": hard_count}
+        planned: dict[PracticeDifficulty, int] = {"easy": 0, "medium": 0, "hard": 0}
+        if easy_count is None and medium_count is None and hard_count is None:
+            planned = {
+                "easy": int(missing["easy"]),
+                "medium": int(missing["medium"]),
+                "hard": int(missing["hard"]),
+            }
+        else:
+            for diff_key in ("easy", "medium", "hard"):
+                val = raw_req[diff_key]
+                req_num = 0 if val is None else int(val)
+                if req_num < 0 or req_num > 50:
+                    raise CMSValidationError(f"Requested {diff_key} count must be 0..50.")
+                planned[diff_key] = min(req_num, int(missing[diff_key])) if respect_targets else req_num  # type: ignore[index]
+
+        planned_total = sum(planned.values())
+        if planned_total == 0:
+            job_id = f"qgen_{uuid.uuid4().hex[:12]}"
+            job_doc = {
+                "job_id": job_id,
+                "curriculum_id": track_id,
+                "semester": int(subject["semester"]),
+                "subject_id": subject["subject_id"],
+                "subject_code": subject.get("code"),
+                "subject_name": subject["name"],
+                "unit_id": unit["unit_id"],
+                "unit_title": unit["title"],
+                "topic_id": topic["topic_id"],
+                "topic_title": topic["title"],
+                "actor_uid": actor_uid,
+                "idempotency_key": clean_idem,
+                "model": self._ai_generator.model_name,
+                "status": "target_already_met",
+                "save_as_drafts": bool(save_as_drafts),
+                "planned_counts": planned,
+                "api_calls_made": 0,
+                "generated_count": 0,
+                "created_count": 0,
+                "created_question_ids": [],
+                "preview_questions": [],
+                "duplicate_count": 0,
+                "invalid_count": 0,
+                "duplicates": [],
+                "invalid_items": [],
+                "batch_errors": [],
+                "grounding_status": topic_stats["grounding_status"],
+                "source_review_required": topic_stats["grounding_status"] != "grounded",
+                "grounding_note": (
+                    "Topic question target is already met; no AI generation needed."
+                ),
+                "created_at": now,
+                "updated_at": now,
+            }
+            await self._generation_jobs.insert_one(job_doc)
+            return {
+                **self._strip_mongo_id(job_doc),
+                "deduplicated_job": False,
+                "topic_overview": topic_stats,
+            }
+
+        if planned_total > settings.ai_question_max_per_request:
+            raise CMSValidationError(
+                f"Requested total ({planned_total}) exceeds maximum "
+                f"{settings.ai_question_max_per_request} MCQs per generation run."
+            )
+
+        await self._enforce_ai_generation_rate_limit(actor_uid, now)
+
+        grounding = await self._build_topic_grounding(
+            track_id=track_id,
+            subject=subject,
+            unit=unit,
+            topic=topic,
+            reference_material=reference_material,
+            source_citation=source_citation,
+        )
+
+        job_id = f"qgen_{uuid.uuid4().hex[:12]}"
+        batch_size = settings.ai_question_batch_size
+        preview_questions: list[dict[str, Any]] = []
+        created_question_ids: list[str] = []
+        invalid_items: list[dict[str, Any]] = []
+        duplicates: list[dict[str, Any]] = []
+        batch_errors: list[dict[str, Any]] = []
+        api_calls_made = 0
+
+        existing_hashes, existing_norms, existing_raw_stems = await self._load_topic_stem_index(
+            curriculum_id=track_id,
+            topic_id=topic["topic_id"],
+        )
+
+        for diff_key in ("easy", "medium", "hard"):
+            remaining = planned[diff_key]  # type: ignore[literal-required]
+            while remaining > 0:
+                chunk = min(batch_size, remaining)
+                api_calls_made += 1
+                try:
+                    batch_res = await self._ai_generator.generate_batch(
+                        grounding=grounding,
+                        difficulty=diff_key,  # type: ignore[arg-type]
+                        count=chunk,
+                        existing_normalized_stems=existing_norms,
+                        existing_raw_stems=existing_raw_stems,
+                    )
+                except AIConfigurationError as exc:
+                    await self._generation_jobs.insert_one(
+                        {
+                            "job_id": job_id,
+                            "curriculum_id": track_id,
+                            "semester": int(subject["semester"]),
+                            "subject_id": subject["subject_id"],
+                            "subject_code": subject.get("code"),
+                            "subject_name": subject["name"],
+                            "unit_id": unit["unit_id"],
+                            "unit_title": unit["title"],
+                            "topic_id": topic["topic_id"],
+                            "topic_title": topic["title"],
+                            "actor_uid": actor_uid,
+                            "idempotency_key": clean_idem,
+                            "model": self._ai_generator.model_name,
+                            "status": "failed",
+                            "save_as_drafts": bool(save_as_drafts),
+                            "planned_counts": planned,
+                            "api_calls_made": api_calls_made,
+                            "generated_count": 0,
+                            "created_count": 0,
+                            "created_question_ids": [],
+                            "duplicate_count": 0,
+                            "invalid_count": 0,
+                            "grounding_status": grounding.grounding_status,
+                            "source_review_required": grounding.source_review_required,
+                            "batch_errors": [{"difficulty": diff_key, "message": str(exc)}],
+                            "created_at": now,
+                            "updated_at": datetime.now(timezone.utc),
+                        }
+                    )
+                    raise
+                except AIProviderError as exc:
+                    batch_errors.append(
+                        {
+                            "difficulty": diff_key,
+                            "requested_count": chunk,
+                            "message": str(exc),
+                        }
+                    )
+                    # Stop further chunks of this difficulty on provider error cleanly
+                    break
+
+                invalid_items.extend(batch_res["invalid_items"])
+                duplicates.extend(batch_res["duplicate_items"])
+
+                for cand in batch_res["accepted"]:
+                    cand_hash = cand["stem_hash"]
+                    if cand_hash in existing_hashes or is_near_duplicate_stem(
+                        cand["stem"], existing_norms
+                    ):
+                        duplicates.append(
+                            {
+                                "stem_preview": cand["stem"][:100],
+                                "reason": "Duplicate question skipped during persistence.",
+                            }
+                        )
+                        continue
+
+                    existing_hashes.add(cand_hash)
+                    existing_norms.append(normalize_stem_text(cand["stem"]))
+                    existing_raw_stems.append(cand["stem"])
+
+                    if save_as_drafts:
+                        content = QuestionContentPayload(
+                            stem=cand["stem"],
+                            options=[QuestionOptionPayload(**opt) for opt in cand["options"]],
+                            correct_option=cand["correct_option"],
+                            explanation=cand["explanation"],
+                        )
+                        created = await self._insert_question_draft_record(
+                            curriculum_id=track_id,
+                            subject=subject,
+                            unit=unit,
+                            topic=topic,
+                            content=content,
+                            difficulty=cand["difficulty"],
+                            source_type="ai_generated",
+                            source_document=cand["source_document"],
+                            source_page=cand["source_page"],
+                            source_url=cand["source_url"],
+                            source_attribution=cand["source_attribution"],
+                            ai_model=cand["ai_model"],
+                            tags=_normalize_tags(cand.get("tags")),
+                            actor_uid=actor_uid,
+                            change_summary=f"AI-generated draft ({cand['ai_model']})",
+                            distractor_rationales=cand.get("distractor_rationales"),
+                            source_grounding_status=cand.get("source_grounding_status"),
+                            source_review_required=bool(cand.get("source_review_required", False)),
+                            generation_job_id=job_id,
+                        )
+                        qid = created["question"]["question_id"]
+                        created_question_ids.append(qid)
+                        preview_questions.append({**cand, "question_id": qid, "saved_as_draft": True})
+                    else:
+                        preview_questions.append({**cand, "saved_as_draft": False})
+
+                remaining -= chunk
+
+        if batch_errors and not preview_questions and not created_question_ids:
+            await self._generation_jobs.insert_one(
+                {
+                    "job_id": job_id,
+                    "curriculum_id": track_id,
+                    "semester": int(subject["semester"]),
+                    "subject_id": subject["subject_id"],
+                    "subject_code": subject.get("code"),
+                    "subject_name": subject["name"],
+                    "unit_id": unit["unit_id"],
+                    "unit_title": unit["title"],
+                    "topic_id": topic["topic_id"],
+                    "topic_title": topic["title"],
+                    "actor_uid": actor_uid,
+                    "idempotency_key": clean_idem,
+                    "model": self._ai_generator.model_name,
+                    "status": "failed",
+                    "save_as_drafts": bool(save_as_drafts),
+                    "planned_counts": planned,
+                    "api_calls_made": api_calls_made,
+                    "generated_count": 0,
+                    "created_count": 0,
+                    "created_question_ids": [],
+                    "duplicate_count": len(duplicates),
+                    "invalid_count": len(invalid_items),
+                    "grounding_status": grounding.grounding_status,
+                    "source_review_required": grounding.source_review_required,
+                    "batch_errors": batch_errors,
+                    "invalid_items": invalid_items,
+                    "duplicates": duplicates,
+                    "created_at": now,
+                    "updated_at": datetime.now(timezone.utc),
+                }
+            )
+            raise AIProviderError(batch_errors[0]["message"])
+
+        final_status = (
+            "partial_failure"
+            if batch_errors
+            else ("saved" if save_as_drafts else "previewed")
+        )
+        overview_after = await self.get_topic_question_overview(
+            curriculum_id=track_id,
+            topic_id=topic["topic_id"],
+        )
+
+        job_doc = {
+            "job_id": job_id,
+            "curriculum_id": track_id,
+            "semester": int(subject["semester"]),
+            "subject_id": subject["subject_id"],
+            "subject_code": subject.get("code"),
+            "subject_name": subject["name"],
+            "unit_id": unit["unit_id"],
+            "unit_title": unit["title"],
+            "topic_id": topic["topic_id"],
+            "topic_title": topic["title"],
+            "actor_uid": actor_uid,
+            "idempotency_key": clean_idem,
+            "model": self._ai_generator.model_name,
+            "status": final_status,
+            "save_as_drafts": bool(save_as_drafts),
+            "planned_counts": planned,
+            "api_calls_made": api_calls_made,
+            "generated_count": len(preview_questions),
+            "created_count": len(created_question_ids),
+            "created_question_ids": created_question_ids,
+            "preview_questions": preview_questions,
+            "duplicate_count": len(duplicates),
+            "invalid_count": len(invalid_items),
+            "duplicates": duplicates,
+            "invalid_items": invalid_items,
+            "batch_errors": batch_errors,
+            "grounding_status": grounding.grounding_status,
+            "source_review_required": grounding.source_review_required,
+            "grounding_note": grounding.grounding_note,
+            "grounded_sources": grounding.grounded_source_labels,
+            "created_at": now,
+            "updated_at": datetime.now(timezone.utc),
+        }
+        await self._generation_jobs.insert_one(job_doc)
+
+        return {
+            **self._strip_mongo_id(job_doc),
+            "deduplicated_job": False,
+            "topic_overview": overview_after["topics"][0],
+        }
+
+    async def save_ai_generated_drafts(
+        self,
+        *,
+        curriculum_id: CurriculumTrackId,
+        topic_id: str,
+        questions: list[dict[str, Any]],
+        actor_uid: str,
+        job_id: str | None = None,
+    ) -> dict[str, Any]:
+        """
+        Save validated AI-generated preview items strictly as unreviewed DRAFT questions.
+        Idempotent against existing stems so retries never create duplicates.
+        """
+        track_id = validate_curriculum_track(curriculum_id)
+        if not questions:
+            raise CMSValidationError("At least one generated question is required to save drafts.")
+        if len(questions) > 50:
+            raise CMSValidationError("Cannot save more than 50 generated questions in a single request.")
+
+        subject, unit, topic = await self._resolve_valid_topic_hierarchy(
+            curriculum_id=track_id,
+            topic_id=topic_id,
+        )
+        grounding = await self._build_topic_grounding(
+            track_id=track_id,
+            subject=subject,
+            unit=unit,
+            topic=topic,
+        )
+        job_doc = (
+            await self._generation_jobs.find_one(
+                {"job_id": job_id.strip(), "curriculum_id": track_id}
+            )
+            if job_id
+            else None
+        )
+        existing_hashes, existing_norms, _ = await self._load_topic_stem_index(
+            curriculum_id=track_id,
+            topic_id=topic["topic_id"],
+        )
+
+        created_question_ids: list[str] = []
+        skipped_duplicates: list[dict[str, Any]] = []
+        validation_errors: list[dict[str, Any]] = []
+
+        for idx, raw in enumerate(questions):
+            if not isinstance(raw, dict):
+                validation_errors.append({"index": idx, "message": "Item must be an object."})
+                continue
+            item_track = raw.get("curriculum_id") or track_id
+            item_topic = raw.get("topic_id") or topic["topic_id"]
+            if item_track != track_id or item_topic != topic["topic_id"]:
+                validation_errors.append(
+                    {"index": idx, "message": "Cross-track or cross-topic item blocked."}
+                )
+                continue
+
+            try:
+                difficulty = self._validate_difficulty(str(raw.get("difficulty") or "medium"))
+                content = QuestionContentPayload(
+                    stem=raw.get("stem"),
+                    options=raw.get("options"),
+                    correct_option=raw.get("correct_option"),
+                    explanation=raw.get("explanation"),
+                )
+            except Exception as exc:
+                validation_errors.append({"index": idx, "message": str(exc)})
+                continue
+
+            c_hash = stem_sha256(content.stem)
+            if c_hash in existing_hashes or is_near_duplicate_stem(content.stem, existing_norms):
+                skipped_duplicates.append(
+                    {"index": idx, "stem_preview": content.stem[:100]}
+                )
+                continue
+
+            existing_hashes.add(c_hash)
+            existing_norms.append(normalize_stem_text(content.stem))
+
+            # Authoritative server-side grounding check: syllabus-only topics MUST stay needs_source_review,
+            # and unverified client URLs/citations are sanitized.
+            sanitized_attr, extra_review = _sanitize_source_reference(
+                _clean_optional_text(raw.get("source_attribution")),
+                grounding,
+            )
+            effective_needs_review = bool(
+                (job_doc.get("source_review_required") if job_doc else False)
+                or grounding.source_review_required
+                or extra_review
+                or raw.get("source_review_required")
+            )
+            effective_grounding_status = (
+                "needs_source_review" if effective_needs_review else "grounded"
+            )
+
+            ai_model = _clean_optional_text(raw.get("ai_model")) or self._ai_generator.model_name
+            created = await self._insert_question_draft_record(
+                curriculum_id=track_id,
+                subject=subject,
+                unit=unit,
+                topic=topic,
+                content=content,
+                difficulty=difficulty,
+                source_type="ai_generated",
+                source_document=topic.get("source_document"),
+                source_page=topic.get("source_page"),
+                source_url=topic.get("source_url"),
+                source_attribution=sanitized_attr,
+                ai_model=ai_model,
+                tags=_normalize_tags(raw.get("tags") if isinstance(raw.get("tags"), list) else None),
+                actor_uid=actor_uid,
+                change_summary=f"AI-generated draft ({ai_model})",
+                distractor_rationales=(
+                    raw.get("distractor_rationales")
+                    if isinstance(raw.get("distractor_rationales"), dict)
+                    else None
+                ),
+                source_grounding_status=effective_grounding_status,
+                source_review_required=effective_needs_review,
+                generation_job_id=_clean_optional_text(job_id),
+            )
+            created_question_ids.append(created["question"]["question_id"])
+
+        if job_id:
+            await self._generation_jobs.find_one_and_update(
+                {"job_id": job_id.strip(), "curriculum_id": track_id},
+                {
+                    "$set": {
+                        "status": "saved",
+                        "created_count": len(created_question_ids)
+                        + int((job_doc or {}).get("created_count", 0) if created_question_ids == [] else 0),
+                        "created_question_ids": created_question_ids
+                        or list((job_doc or {}).get("created_question_ids") or []),
+                        "updated_at": datetime.now(timezone.utc),
+                    }
+                },
+                return_document=ReturnDocument.AFTER,
+            )
+
+        overview = await self.get_topic_question_overview(
+            curriculum_id=track_id,
+            topic_id=topic["topic_id"],
+        )
+        return {
+            "curriculum_id": track_id,
+            "topic_id": topic["topic_id"],
+            "review_status": "draft",
+            "created_count": len(created_question_ids),
+            "created_question_ids": created_question_ids,
+            "skipped_duplicate_count": len(skipped_duplicates),
+            "skipped_duplicates": skipped_duplicates,
+            "validation_errors": validation_errors,
+            "topic_overview": overview["topics"][0],
+        }
+
+    async def list_ai_generation_jobs(
+        self,
+        *,
+        curriculum_id: CurriculumTrackId,
+        topic_id: str | None = None,
+        limit: int = 20,
+    ) -> list[dict[str, Any]]:
+        track_id = validate_curriculum_track(curriculum_id)
+        fq: dict[str, Any] = {"curriculum_id": track_id}
+        if topic_id:
+            fq["topic_id"] = topic_id.strip()
+        rows = await self._generation_jobs.find_many(
+            fq,
+            sort=[("created_at", -1)],
+            limit=max(1, min(limit, 50)),
+        )
+        cleaned = self._strip_mongo_list(rows)
+        for item in cleaned:
+            item.pop("preview_questions", None)
+            item.pop("actor_uid", None)
+            created_at = item.get("created_at")
+            updated_at = item.get("updated_at")
+            if isinstance(created_at, datetime):
+                item["created_at"] = created_at.isoformat()
+            if isinstance(updated_at, datetime):
+                item["updated_at"] = updated_at.isoformat()
+            item.setdefault("generated_count", int(item.get("created_count", 0)))
+            item.setdefault("duplicate_count", len(item.get("duplicates") or []))
+            item.setdefault("invalid_count", len(item.get("invalid_items") or []))
+            item.setdefault("batch_errors", [])
+            item.setdefault(
+                "grounding_status",
+                "needs_source_review" if item.get("source_review_required", True) else "grounded",
+            )
+        return cleaned
 
     # ------------------------------------------------------------------
     # Student Practice Catalog, Eligibility, Session & Scoring Engine
