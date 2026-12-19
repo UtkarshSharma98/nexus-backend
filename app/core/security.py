@@ -24,6 +24,7 @@ from app.core.config import get_settings
 from app.core.database import DatabaseError, get_mongo_database
 from app.services.cms_service import CMSService
 from app.services.curriculum_service import CurriculumService
+from app.services.practice_service import PracticeService
 from app.services.identity_service import (
     _EMAIL_FORMAT_RE,
     AuthenticatedUser,
@@ -199,6 +200,18 @@ def get_optional_cms_service(request: Request) -> CMSService | None:
     except DatabaseError:
         return None
     return CMSService(database=db)
+
+
+def get_practice_service() -> PracticeService:
+    """Provide a PracticeService backed by the configured MongoDB database."""
+    try:
+        db = get_mongo_database()
+    except DatabaseError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Practice database is unavailable.",
+        ) from exc
+    return PracticeService(database=db)
 
 
 async def get_authenticated_user(
