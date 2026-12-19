@@ -123,7 +123,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Integumentary system Structure and functions of skin",
-                "Skeletal system Divisions of skeletal system, types of bone, salient features and functions of bones of axial and appendicular skeletal system Organization of skeletal muscle, physiology of muscle contraction, neuromuscular juncti on",
+                "Skeletal system Divisions of skeletal system, types of bone, salient features and functions of bones of axial and appendicular skeletal system Organization of skeletal muscle, physiology of muscle contraction, neuromuscular junction",
                 "Joints Structural and functional classification, types of joints movements and its articulation"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -156,7 +156,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Body fluids and blood",
-                "Body fluids, composition and functions of blood, hemopoeisis, formation of hemoglobin, anemia, mechanisms of coagulation, blood grouping, Rh factors, transfusion, its significance and disorders of blood, Reticulo endoth elial system.",
+                "Body fluids, composition and functions of blood, hemopoeisis, formation of hemoglobin, anemia, mechanisms of coagulation, blood grouping, Rh factors, transfusion, its significance and disorders of blood, Reticulo endothelial system.",
                 "Lymphatic system Lymphatic organs and tissues, lymphatic vessels, lymph circulation and functions of lymphatic system"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -252,7 +252,7 @@
       "prerequisites_notes": null,
       "scope": "This course deals with the fundamentals of analytical chemistry and principles of electrochemical analysis of drugs",
       "objectives": [
-        "understand the principles of volumetric and electro chemical analysis",
+        "understand the principles of volumetric and electrochemical analysis",
         "carry out various volumetric and electrochemical titrations",
         "develop analytical skills"
       ],
@@ -285,7 +285,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "(a) Pharmaceutical analysis-Definition and scope i) Different techniques of analysis ii) Methods of expressing concentration iii) Primary and secondary standards.",
-                "iv) Preparation and standardizati on of various molar and normal solutions- Oxalic acid, sodium hydroxide, hydrochloric acid, sodium thiosulphate, sulphuric acid, potassium permanganate and ceric ammonium sulphate (b)Errors: Sources of errors, types of errors, methods of minimizing errors, accuracy, precision and significant figures (c) Pharmacopoeia, Sources of impurities in medicinal agents, limit tests."
+                "iv) Preparation and standardization of various molar and normal solutions- Oxalic acid, sodium hydroxide, hydrochloric acid, sodium thiosulphate, sulphuric acid, potassium permanganate and ceric ammonium sulphate (b) Errors: Sources of errors, types of errors, methods of minimizing errors, accuracy, precision and significant figures (c) Pharmacopoeia, Sources of impurities in medicinal agents, limit tests."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "33",
@@ -319,7 +319,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Acid base titration: Theories of acid base indicators, classification of acid base titrations and theory involved in titrations of strong, weak, and very weak acids and bases, neutralization curves",
-                "Non a queous titration: Solvents, acidimetry and alkalimetry titration and estimation of Sodium benzoate and Ephedrine HCl"
+                "Non aqueous titration: Solvents, acidimetry and alkalimetry titration and estimation of Sodium benzoate and Ephedrine HCl"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "33",
@@ -355,7 +355,7 @@
                 "Precipitation titrations: Mohr ’s method, Volhard’s, Modified Volhard’s, Fajans method, estimation of sodium chloride.",
                 "Complexometric titration: Classification, metal ion indicators, masking and demasking reagents, estimation of Magnesium sulphate, and calcium gluconate.",
                 "Gravimetry: Principle and steps involved in gravimetric analysis. Purity of the precipitate: co-precipitation and post precipitation, Estimation of barium sulphate.",
-                "Basic Principles, methods and application of diazotisati on titration."
+                "Basic Principles, methods and application of diazotisation titration."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "33",
@@ -424,7 +424,7 @@
               "syllabus_topics": [
                 "Electrochemical methods of analysis",
                 "Conductometry-Introduction, Conductivity cell, Conductometric titrations, applications.",
-                "Potentiometry-Electrochemical cell, construction and working of reference (Standard h ydrogen, silver chloride electrode and calomel electrode) and indicator electrodes (metal electrodes and glass electrode), methods to determine end point of potentiometric titration and applications.",
+                "Potentiometry-Electrochemical cell, construction and working of reference (Standard hydrogen, silver chloride electrode and calomel electrode) and indicator electrodes (metal electrodes and glass electrode), methods to determine end point of potentiometric titration and applications.",
                 "Polarography-Principle, Ilkovic equation, construction and working of dropping mercury electrode and rotating platinum electrode, applications"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -456,7 +456,7 @@
       "prerequisites_notes": null,
       "scope": "This course is designed to impart a fundamental knowledge on the preparatory pharmacy with arts and science of preparing the different conventional dosage forms.",
       "objectives": [
-        "Know the history of professi on of pharmacy",
+        "Know the history of profession of pharmacy",
         "Understand the basics of different dosage forms, pharmaceutical incompatibilities and pharmaceutical calculations",
         "Understand the professional way of handling the prescription",
         "Preparation of various conventional dosage forms"
@@ -473,7 +473,7 @@
           "order": 1,
           "unit_number": "Unit I",
           "unit_hours": "10 Hours",
-          "title": "Unit I: Historical background and development of professi on of pharmacy",
+          "title": "Unit I: Historical background and development of profession of pharmacy",
           "slug": "bp103t-unit-1",
           "summary": "10 Hours",
           "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -484,12 +484,12 @@
           "topics": [
             {
               "order": 1,
-              "title": "Unit I: Historical background and development of professi on of pharmacy",
+              "title": "Unit I: Historical background and development of profession of pharmacy",
               "slug": "bp103t-unit-1-syllabus",
               "description": "Official PCI syllabus content for BP103T Unit I (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Historical background and development of professi on of pharmacy: History of professi on of Pharmacy in India in relation to pharmacy education, industry and organization, Pharmacy as a career, Pharmacopoeias: Introduction to IP, BP, USPand Extra Pharmacopoeia.",
+                "Historical background and development of profession of pharmacy: History of profession of Pharmacy in India in relation to pharmacy education, industry and organization, Pharmacy as a career, Pharmacopoeias: Introduction to IP, BP, USP and Extra Pharmacopoeia.",
                 "Dosage forms: Introduction to dosage forms, classification and definitions",
                 "Prescription: Definition, Parts of prescription, handling of Prescription and Errors in prescription.",
                 "Posology: Definition, Factors affecting posology. Pediatric dose calculations based on age, body weight and body surface area."
@@ -563,7 +563,7 @@
               "syllabus_topics": [
                 "Monophasic liquids: Definitions and preparations of Gargles, Mouthwashes, Throat Paint, Eardrops, Nasal drops, Enemas, Syrups, Elixirs, Liniments and Lotions.",
                 "Biphasic liquids:",
-                "Suspensions: Definition, advantages and disadvantages, classifications, Preparation of suspensions; Flocculated and Deflocculated suspensi on & stability problems and methods to overcome.",
+                "Suspensions: Definition, advantages and disadvantages, classifications, Preparation of suspensions; Flocculated and Deflocculated suspension & stability problems and methods to overcome.",
                 "Emulsions: Definition, classification, emulsifying agent, test for the identification of type of Emulsion, Methods of preparation & stability problems and methods to overcome."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -631,7 +631,7 @@
               "description": "Official PCI syllabus content for BP103T Unit V (07 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Semisolid dosage forms: Definitions, classification, mechanisms and factors influencing d ermal penetrati on of drugs. Preparation of ointments, pastes, creams and gels. Excipients used in semi solid dosage forms. Evaluation of semi solid dosages forms"
+                "Semisolid dosage forms: Definitions, classification, mechanisms and factors influencing dermal penetration of drugs. Preparation of ointments, pastes, creams and gels. Excipients used in semi solid dosage forms. Evaluation of semi solid dosages forms"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "37",
@@ -693,7 +693,7 @@
               "description": "Official PCI syllabus content for BP104T Unit I (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Impurities in pharmaceutical substances: History of Pharmacopoeia, Sources and types of impurities, principle i nvolved in the limit test for Chloride, Sulphate, Iron, Arsenic, Lead and Heavy metals, modified limit test for Chloride and Sulphate General methods of preparation, assay for the compounds superscripted with asterisk (*), properties and medicinal uses of inorganic compounds belonging to the following classes"
+                "Impurities in pharmaceutical substances: History of Pharmacopoeia, Sources and types of impurities, principle involved in the limit test for Chloride, Sulphate, Iron, Arsenic, Lead and Heavy metals, modified limit test for Chloride and Sulphate General methods of preparation, assay for the compounds superscripted with asterisk (*), properties and medicinal uses of inorganic compounds belonging to the following classes"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "40",
@@ -726,7 +726,7 @@
               "description": "Official PCI syllabus content for BP104T Unit II (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Acids, Bases and Buffers: Buffer equations and buffer capacity in general, buffers in pharmaceutical systems, preparation, stability, buffered isotonic solutions, measurements of to nicity, calculations and methods of adjusting isotonicity.",
+                "Acids, Bases and Buffers: Buffer equations and buffer capacity in general, buffers in pharmaceutical systems, preparation, stability, buffered isotonic solutions, measurements of tonicity, calculations and methods of adjusting isotonicity.",
                 "Major extra and intracellular electrolytes: Functions of major physiological ions, Electrolytes used in the replacement therapy: Sodium chloride*, Potassium chloride, Calcium gluconate* and Oral Rehydration Salt (ORS), Physiological acid base balance.",
                 "Dental products: Dentifrices, role of fluoride in the treatment of dental caries, Desensitizing agents, Calcium carbonate, Sodium fluoride, and Zinc eugenol cement."
               ],
@@ -812,7 +812,7 @@
           "order": 5,
           "unit_number": "Unit V",
           "unit_hours": "07 Hours",
-          "title": "Unit V: Radio pharmaceuticals",
+          "title": "Unit V: Radiopharmaceuticals",
           "slug": "bp104t-unit-5",
           "summary": "07 Hours",
           "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -823,12 +823,12 @@
           "topics": [
             {
               "order": 1,
-              "title": "Unit V: Radio pharmaceuticals",
+              "title": "Unit V: Radiopharmaceuticals",
               "slug": "bp104t-unit-5-syllabus",
               "description": "Official PCI syllabus content for BP104T Unit V (07 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Radio pharmaceuticals: Radio activity, Measurement of radioactivity, Properties of α, β, γ radiations, Half life, radioisotopes and study of radioisotopes-Sodium iodide I, Storage conditions, precautions & pharmaceutical application of radioactive substances."
+                "Radiopharmaceuticals: Radioactivity, Measurement of radioactivity, Properties of α, β, γ radiations, Half life, radioisotopes and study of radioisotopes-Sodium iodide I, Storage conditions, precautions & pharmaceutical application of radioactive substances."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "41",
@@ -1088,9 +1088,9 @@
                 "Definition and characters of living organisms",
                 "Diversity in the living world",
                 "Binomial nomenclature",
-                "Five kingdoms of life and basis of classification. Salient features of Mon era, Potista, Fungi, Animalia and Plantae, Virus, Morphology of Flowering plants",
+                "Five kingdoms of life and basis of classification. Salient features of Monera, Potista, Fungi, Animalia and Plantae, Virus, Morphology of Flowering plants",
                 "Morphology of different parts of flowering plants – Root, stem, inflorescence, flower, leaf, fruit, seed.",
-                "General Anatomy of Root, stem, leaf of monoco tyledons & Dicotylidones."
+                "General Anatomy of Root, stem, leaf of monocotyledons & Dicotylidones."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "47",
@@ -1129,7 +1129,7 @@
                 "Cardiac cycle, cardiac output and ECG Digestion and Absorption",
                 "Human alimentary canal and digestive glands",
                 "Role of digestive enzymes",
-                "Digestion, absorption and assimilati on of di gested food Breathing and respiration",
+                "Digestion, absorption and assimilation of digested food Breathing and respiration",
                 "Human respiratory system",
                 "Mechanism of breathing and its regulation",
                 "Exchange of gases, transport of gases and regulation of respiration",
@@ -1168,7 +1168,7 @@
                 "Modes of excretion",
                 "Human excretory system-structure and function",
                 "Urine formation",
-                "Rennin an giotens in system Neural control and coordination",
+                "Rennin angiotensin system Neural control and coordination",
                 "Definition and classification of nervous system",
                 "Structure of a neuron",
                 "Generation and conduction of nerve impulse",
@@ -1212,7 +1212,7 @@
               "syllabus_topics": [
                 "Plants and mineral nutrition:",
                 "Essential mineral, macro and micronutrients",
-                "Nitrogen metabolism, Nitrogen cycle, biological nitrogen fixati on Photosynthesis",
+                "Nitrogen metabolism, Nitrogen cycle, biological nitrogen fixation Photosynthesis",
                 "Autotrophic nutrition, photosynthesis, Photosynthetic pigments, Factors affecting photosynthesis."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -1228,7 +1228,7 @@
           "order": 5,
           "unit_number": "Unit V",
           "unit_hours": "04 Hours",
-          "title": "Unit V: Plant respiratio n",
+          "title": "Unit V: Plant respiration",
           "slug": "bp106rbt-unit-5",
           "summary": "04 Hours",
           "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -1239,12 +1239,12 @@
           "topics": [
             {
               "order": 1,
-              "title": "Unit V: Plant respiratio n",
+              "title": "Unit V: Plant respiration",
               "slug": "bp106rbt-unit-5-syllabus",
               "description": "Official PCI syllabus content for BP106RBT Unit V (04 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Plant respiratio n: Respiration, glycolysis, fermentation (anaerobic).",
+                "Plant respiration: Respiration, glycolysis, fermentation (anaerobic).",
                 "Plant growth and development",
                 "Phases and rate of plant growth, Condition of growth, Introduction to plant growth regulators Cell-The unit of life",
                 "Structure and functions of cell and cell organelles. Cell division Tissues",
@@ -1310,8 +1310,8 @@
               "description": "Official PCI syllabus content for BP106RMT Unit I (06 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Partial fracti on Introduction, Polynomial, Rational fractions, Proper and Improper fractions, Partial fraction, Resolving into Partial fraction, Application of Partial Fraction in Chemical Kinetics and Pharmacokinetics",
-                "Logarithms Introduction, Definition, Theorems/Properties of logarithms, Common logarithms, Characteristic and Mantissa, worked examples, application of logarithm to solve p harmaceutical problems.",
+                "Partial fraction Introduction, Polynomial, Rational fractions, Proper and Improper fractions, Partial fraction, Resolving into Partial fraction, Application of Partial Fraction in Chemical Kinetics and Pharmacokinetics",
+                "Logarithms Introduction, Definition, Theorems/Properties of logarithms, Common logarithms, Characteristic and Mantissa, worked examples, application of logarithm to solve pharmaceutical problems.",
                 "Function: Real Valued function, Classification of real valued functions,",
                 "Limits and continuity: Introduction, Limit of a function, Definition of limit of a function (ε-δ n n x - a n-1 sinθ definition) , lim = na, lim = 1, x→a x- a θ→0 θ"
               ],
@@ -1439,7 +1439,7 @@
               "description": "Official PCI syllabus content for BP106RMT Unit V (06 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Differential Equations: Some basic definitions, Order and degree, Equations in s eparable form, Homogeneous equations, Linear Differential equations, Exact equations, Application in solving Pharmacokinetic equations",
+                "Differential Equations: Some basic definitions, Order and degree, Equations in separable form, Homogeneous equations, Linear Differential equations, Exact equations, Application in solving Pharmacokinetic equations",
                 "Laplace Transform: Introduction, Definition, Properties of Laplace transform, Laplace Transforms of elementary functions, Inverse Laplace transforms, Laplace transform of derivatives, Application to solve Linear differential equations, Application in solving Chemical kinetics and Pharmacokinetics equations"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -1497,7 +1497,7 @@
               "description": "Official PCI practical syllabus for BP107P.",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Practical physiology is complimentary to the theoretical discussions in physiology. Practicals allow the verification of physiological processes discussed in theory classes through experiments on living tissue, intact animals or normal human b eings. This is helpful for developing an insight on the subject.",
+                "Practical physiology is complimentary to the theoretical discussions in physiology. Practicals allow the verification of physiological processes discussed in theory classes through experiments on living tissue, intact animals or normal human beings. This is helpful for developing an insight on the subject.",
                 "1. Study of compound microscope.",
                 "2. Microscopic study of epithelial and connective tissue",
                 "3. Microscopic study of muscular and nervous tissue",
@@ -1505,10 +1505,10 @@
                 "5. Identification of appendicular bones",
                 "6. Introduction to hemocytometry.",
                 "7. Enumeration of white blood cell (WBC) count",
-                "8. Enumeration of total red blood co rpuscles (RBC) count",
+                "8. Enumeration of total red blood corpuscles (RBC) count",
                 "9. Determination of bleeding time",
                 "10. Determination of clotting time",
-                "11. Estimation of h emoglob in content",
+                "11. Estimation of hemoglobin content",
                 "12. Determination of blood group.",
                 "13. Determination of erythrocyte sedimentation rate (ESR).",
                 "14. Determination of heart rate and pulse rate.",
@@ -1574,7 +1574,7 @@
                 "(2) Sulphate",
                 "(3) Iron",
                 "(4) Arsenic",
-                "II Preparation and standardizati on of (1) Sodium hydroxide",
+                "II Preparation and standardization of (1) Sodium hydroxide",
                 "(2) Sulphuric acid",
                 "(3) Sodium thiosulfate",
                 "(4) Potassium permanganate",
@@ -1648,15 +1648,15 @@
               "description": "Official PCI practical syllabus for BP109P.",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "1 . Syrups",
+                "1. Syrups",
                 "a) Syrup IP’66",
                 "b) Compound syrup of Ferrous Phosphate BPC’68",
                 "2. Elixirs a) Piperazine citrate elixir",
                 "b) Paracetamol pediatric elixir",
-                "3.Linctus a) Terpin Hydrate Linctus IP’66",
-                "b) Iodine Throat Paint(Mandles Paint)",
+                "3. Linctus a) Terpin Hydrate Linctus IP’66",
+                "b) Iodine Throat Paint (Mandles Paint)",
                 "4. Solutions",
-                "a) Strong solution of ammonium a cetate",
+                "a) Strong solution of ammonium acetate",
                 "b) Cresol with soap solution",
                 "c) Lugol’s solution",
                 "5. Suspensions",
@@ -1664,12 +1664,12 @@
                 "b) Magnesium Hydroxide mixture",
                 "c) Alum inimum Hydroxide gel",
                 "6. Emulsions a) Turpentine Liniment",
-                "b) Liquid paraff in emulsi on",
+                "b) Liquid paraffin emulsion",
                 "7. Powders and Granules",
                 "a) ORS powder (WHO)",
                 "b) Effervescent granules",
-                "c)Dusting powder",
-                "d)Divded powders",
+                "c) Dusting powder",
+                "d) Divded powders",
                 "8. Suppositories",
                 "a) Glycerogelatin suppository",
                 "b) Coca butter suppository",
@@ -1818,13 +1818,13 @@
               "syllabus_topics": [
                 "Thefollowing learning modules are to be conducted using wordsworth English language",
                 "lab software",
-                "Basic communicati on covering the following topics",
+                "Basic communication covering the following topics",
                 "Meeting People",
                 "Asking Questions",
                 "Making Friends",
                 "What did you do?",
                 "Do’s and Dont’s",
-                "Pronun ciations covering the following topics",
+                "Pronunciations covering the following topics",
                 "Pronunciation (Consonant Sounds)",
                 "Pronunciation and Nouns",
                 "Pronunciation (Vowel Sounds)",
@@ -1973,7 +1973,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Nervous system Organization of nervous system, neuron, neuroglia, classification and properties of nerve fibre, electrophysiology, action potential, nerve impulse, receptors, synapse, neurotransmitters.",
-                "Central nervous system: Meninges, ventricles of brain and cerebrospinal fluid.structure and functions of brain (cerebrum, brain stem, cerebellum), spinal cord (gross structure, functions of afferent and efferent nerve tracts, reflex activity)"
+                "Central nervous system: Meninges, ventricles of brain and cerebrospinal fluid. structure and functions of brain (cerebrum, brain stem, cerebellum), spinal cord (gross structure, functions of afferent and efferent nerve tracts, reflex activity)"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "54",
@@ -2040,7 +2040,7 @@
               "description": "Official PCI syllabus content for BP201T Unit III (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Respiratory system Anatomy of respiratory system with special reference to anatomy of lungs, mechanism of respiration, regulation of respiration Lung Volumes and capacities transport of respiratory gases, artificial respiration, and resuscitati on methods.",
+                "Respiratory system Anatomy of respiratory system with special reference to anatomy of lungs, mechanism of respiration, regulation of respiration Lung Volumes and capacities transport of respiratory gases, artificial respiration, and resuscitation methods.",
                 "Urinary system Anatomy of urinary tract with special reference to anatomy of kidney and nephrons, functions of kidney and urinary tract, physiology of urine formation, micturition reflex and role of kidneys in acid base balance, role of RAS in kidney and disorders of kidney."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -2105,7 +2105,7 @@
               "description": "Official PCI syllabus content for BP201T Unit V (09 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Reproductive system Anatomy of male and female reproductive system, Functions of male and female reproductive system, sex hormones, physiology of menstruation, fertilization, spermatogenesis, oogenesis, pregnancy and parturiti on",
+                "Reproductive system Anatomy of male and female reproductive system, Functions of male and female reproductive system, sex hormones, physiology of menstruation, fertilization, spermatogenesis, oogenesis, pregnancy and parturition",
                 "Introduction to genetics Chromosomes, genes and DNA, protein synthesis, genetic pattern of inheritance"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -2135,7 +2135,7 @@
       "practical_hours": null,
       "assessment_details": "Internal Assessment: 25 (Sessional 15 [1 Hr] + Continuous Mode 10); End Semester Exam: 75 (3 Hr); Total: 100",
       "prerequisites_notes": null,
-      "scope": "This subject deals with classification and nomenclature of simple organic compounds, structural isomerism, intermediates forming in reactions, important physical properties, reactions and methods of preparation of these compounds. The syllabus also emphasizes on mechanisms and o rientati on of reactions.",
+      "scope": "This subject deals with classification and nomenclature of simple organic compounds, structural isomerism, intermediates forming in reactions, important physical properties, reactions and methods of preparation of these compounds. The syllabus also emphasizes on mechanisms and orientation of reactions.",
       "objectives": [
         "write the structure, name and the type of isomerism of the organic compound",
         "write the reaction, name the reaction and orientation of reactions",
@@ -2170,8 +2170,8 @@
               "description": "Official PCI syllabus content for BP202T Unit I (07 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Classification, nomenclature and isomerism Classification of Organic Compounds Common and IUPAC systems of nomenclature of organic compounds (up to 10 Ca rbons open chain and carbocyclic compounds)",
-                "Structural isomerisms inorganic compounds"
+                "Classification, nomenclature and isomerism Classification of Organic Compounds Common and IUPAC systems of nomenclature of organic compounds (up to 10 Carbons open chain and carbocyclic compounds)",
+                "Structural isomerisms in organic compounds"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "58",
@@ -2239,7 +2239,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Alkyl halides* SN1 and SN2 reactions-kinetics, order of reactivity of alkyl halides, stereochemistry and rearrangement of carbocations.",
-                "SN1 versus SN2 reactions, Factors affecting SN1and SN2 reactions Structure and uses of ethylchloride, Chloroform, trichloroethylene, tetrachloroethylene, dichlo romethane, tetrachloromethane and iodoform.",
+                "SN1 versus SN2 reactions, Factors affecting SN1and SN2 reactions Structure and uses of ethylchloride, Chloroform, trichloroethylene, tetrachloroethylene, dichloromethane, tetrachloromethane and iodoform.",
                 "Alcohols*-Qualitative tests, Structure and uses of Ethyl alcohol, Methyl alcohol, chlorobutanol, Cetosteryl alcohol, Benzyl alcohol, Glycerol, Propylene glycol"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -2273,7 +2273,7 @@
               "description": "Official PCI syllabus content for BP202T Unit IV (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Carbonyl compounds* (Aldehydes and ketones) Nucleophilic addition, Electromeric effect, aldol condensation, Crossed Aldol condensation, Cannizzaro reaction, Crossed Cannizzaro r eaction, Benzoin condensation, Perkin condensation, qualitative tests, Structure and uses of Formaldehyde, Paraldehyde, Acetone, Chloral hydrate, Hexamine, Benzaldehyde, Vanilin, Cinnamaldehyde."
+                "Carbonyl compounds* (Aldehydes and ketones) Nucleophilic addition, Electromeric effect, aldol condensation, Crossed Aldol condensation, Cannizzaro reaction, Crossed Cannizzaro reaction, Benzoin condensation, Perkin condensation, qualitative tests, Structure and uses of Formaldehyde, Paraldehyde, Acetone, Chloral hydrate, Hexamine, Benzaldehyde, Vanilin, Cinnamaldehyde."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "59",
@@ -2307,7 +2307,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Carboxylic acids* Acidity of carboxylic acids, effect of substituents on acidity, inductive effect and qualitative tests for carboxylic acids, amide and ester Structure and Uses of Acetic acid, Lactic acid, Tartaric acid, Citric acid, Succinic acid. Oxalic acid, Salicylic acid, Benzoic acid, Benzyl benzoate, Dimethyl phthalate, Methyl salicylate and Acetyl salicylic acid",
-                "Aliphatic amines*-Basicity, effect of substituent on Basicity. Qualitative test, Structure and uses of Ethanolamine, Ethylenediamine, Amphet amine"
+                "Aliphatic amines*-Basicity, effect of substituent on Basicity. Qualitative test, Structure and uses of Ethanolamine, Ethylenediamine, Amphetamine"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "59",
@@ -2408,7 +2408,7 @@
                 "Carbohydrate metabolism Glycolysis – Pathway, energetics and significance Citric acid cycle-Pathway, energetics and significance HMP shunt and its significance; Glucose-6-Phosphate dehydrogenase (G6PD) deficiency Glycogen metabolism Pathways and glycogen storage diseases (GSD)",
                 "Gluconeogenesis-Pathway and its significance Hormonal regulation of blood glucose level and Diabetes mellitus",
                 "Biological oxidation Electron transport chain (ETC) and its mechanism.",
-                "Oxidative phospho rylati on & its mechanism and substrate level phospho rylati on Inhibitors ETC and oxidative phosph orylation/Uncouplers"
+                "Oxidative phosphorylation & its mechanism and substrate level phosphorylation Inhibitors ETC and oxidative phosphorylation/Uncouplers"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "61-62",
@@ -2574,7 +2574,7 @@
               "description": "Official PCI syllabus content for BP204T Unit I (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Basic principles of Cell injury and Adaptation: Introduction, definitions, Homeostasis, Components and Types of Feedback systems, Causes of cellular injury, Pathogenesis (Cell membrane damage, Mitochondrial damage, Ribosome damage, Nuclear damage), Morphology of cell injury – Adaptive changes (Atrophy, Hypertrophy, hyperplasia, Metaplasia, Dysplasia), Cell swelling, Intracellular accumulation, Calcification, Enzyme leakage and Cell Death Acidosis &A lkalosis, Electrolyte imbalance",
+                "Basic principles of Cell injury and Adaptation: Introduction, definitions, Homeostasis, Components and Types of Feedback systems, Causes of cellular injury, Pathogenesis (Cell membrane damage, Mitochondrial damage, Ribosome damage, Nuclear damage), Morphology of cell injury – Adaptive changes (Atrophy, Hypertrophy, hyperplasia, Metaplasia, Dysplasia), Cell swelling, Intracellular accumulation, Calcification, Enzyme leakage and Cell Death Acidosis & Alkalosis, Electrolyte imbalance",
                 "Basic mechanism involved in the process of inflammation and repair: Introduction, Clinical signs of inflammation, Different types of Inflammation, Mechanism of Inflammation – Alteration in vascular permeability and blood flow, migration of WBC’s, Mediators of inflammation, Basic principles of wound healing in the skin, Pathophysiology of Atherosclerosis"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -2610,7 +2610,7 @@
               "syllabus_topics": [
                 "Cardiovascular System: Hypertension, congestive heart failure, ischemic heart disease (angina, myocardial infarction, atherosclerosis and arteriosclerosis)",
                 "Respiratory system: Asthma, Chronic obstructive airways diseases.",
-                "Renal system: Acuteand chronic renal failure."
+                "Renal system: Acute and chronic renal failure."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "66",
@@ -2680,9 +2680,9 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Inflammatory bowel diseases, jaundice, hepatitis (A, B, C, D, E, F) alcoholic liver disease.",
-                "Disease of bones and joints: Rheumatoid a rthritis, osteoporosis and gout",
+                "Disease of bones and joints: Rheumatoid arthritis, osteoporosis and gout",
                 "Principles of cancer: classification, etiology and pathogenesis of cancer",
-                "Diseasesof bones and joints: Rheumatoid Arthritis, Osteoporosis, Gout",
+                "Diseases of bones and joints: Rheumatoid Arthritis, Osteoporosis, Gout",
                 "Principles of Cancer: Classification, etiology and pathogenesis of Cancer"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -2780,7 +2780,7 @@
               "description": "Official PCI syllabus content for BP205T Unit I (06 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Number system: Binary number system, Decimal number system, Octal number system, Hexadecimal number systems, conversion decimal to binary, binary to decimal, octal to binary etc, binary addition, binary subtracti on – One’s complement , Two’s complement method, binary multiplication, binary division Concept of Information Systems and Software: Information gathering, requirement and feasibility analysis, data flow diagrams, process specifications, input/output design, process life cycle, planning and managing the project"
+                "Number system: Binary number system, Decimal number system, Octal number system, Hexadecimal number systems, conversion decimal to binary, binary to decimal, octal to binary etc, binary addition, binary subtraction – One’s complement, Two’s complement method, binary multiplication, binary division Concept of Information Systems and Software: Information gathering, requirement and feasibility analysis, data flow diagrams, process specifications, input/output design, process life cycle, planning and managing the project"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "68",
@@ -2813,7 +2813,7 @@
               "description": "Official PCI syllabus content for BP205T Unit II (06 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Web technologies: Introduction to HTML, XML, CSSand Programming languages, introduction to web servers and Server Products Introduction to databases, MY SQL, MS ACCESS, Pharmacy Drug database"
+                "Web technologies: Introduction to HTML, XML, CSS and Programming languages, introduction to web servers and Server Products Introduction to databases, MY SQL, MS ACCESS, Pharmacy Drug database"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "68",
@@ -2946,7 +2946,7 @@
         "Create the awareness about environmental problems among learners.",
         "Impart basic knowledge about the environment and its allied problems.",
         "Develop an attitude of concern for the environment.",
-        "Motivate learner to participate in environment protecti on and environment improvement.",
+        "Motivate learner to participate in environment protection and environment improvement.",
         "Acquire skills to help the concerned individuals in identifying and solving environmental problems.",
         "Strive to attain harmony with Nature."
       ],
@@ -2978,7 +2978,7 @@
               "description": "Official PCI syllabus content for BP206T Unit I (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "The Multidisciplinary nature of environmental studies Natural Resources Renewable and non-renewable resources: Natural resources and associated problems a) Forest resources; b) Water resources; c) Mineral resources; d) Food resources; e) Energy resources; f) Land resources: Role of an individual in conservati on of natural resources."
+                "The Multidisciplinary nature of environmental studies Natural Resources Renewable and non-renewable resources: Natural resources and associated problems a) Forest resources; b) Water resources; c) Mineral resources; d) Food resources; e) Energy resources; f) Land resources: Role of an individual in conservation of natural resources."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "71",
@@ -3046,7 +3046,7 @@
               "description": "Official PCI syllabus content for BP206T Unit III (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Environmental Pollution: Air pollution; Water pollution; Soil polluti on"
+                "Environmental Pollution: Air pollution; Water pollution; Soil pollution"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "71",
@@ -3105,11 +3105,11 @@
               "description": "Official PCI practical syllabus for BP207P.",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Practical physiology is complimentary to the theoretical discussions in physiology. Practicals allow the verification of physiological processes discussed in theory classes through experiments on living tissue, intact animals or normal human b eings. This is helpful for developing an insight on the subject.",
+                "Practical physiology is complimentary to the theoretical discussions in physiology. Practicals allow the verification of physiological processes discussed in theory classes through experiments on living tissue, intact animals or normal human beings. This is helpful for developing an insight on the subject.",
                 "1. To study the integumentary and special senses using specimen, models, etc.,",
                 "2. To study the nervous system using specimen, models, etc.,",
                 "3. To study the endocrine system using specimen, models, etc",
-                "4. To demonstrate the general neurological examinati on",
+                "4. To demonstrate the general neurological examination",
                 "5. To demonstrate the function of olfactory nerve",
                 "6. To examine the different types of taste.",
                 "7. To demonstrate the visual acuity",
@@ -3191,9 +3191,9 @@
                 "5. Melting point/Boiling point of organic compounds",
                 "6. Identification of the unknown compound from the literature using",
                 "melting point/ boiling point.",
-                "7. Preparation of the derivatives and confirmati on of the unknown",
+                "7. Preparation of the derivatives and confirmation of the unknown",
                 "compound by melting point/ boiling point.",
-                "8. Minimum 5 unknown o rganic compounds to be analysed systematically.",
+                "8. Minimum 5 unknown organic compounds to be analysed systematically.",
                 "2. Preparation of suitable solid derivatives from organic compounds",
                 "3. Construction of molecular models"
               ],
@@ -3322,16 +3322,16 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "about a particular disease.",
-                "2. Create a HTML web page to show personal information. 3 Retrieve the information of a drug and its adverse effectsusing online tools 4 Creating mailing labels Using Label Wizard , generating label in MS WORD 5 Create a database in MS Access to store the patient information with the required",
+                "2. Create a HTML web page to show personal information. 3 Retrieve the information of a drug and its adverse effects using online tools 4 Creating mailing labels Using Label Wizard, generating label in MS WORD 5 Create a database in MS Access to store the patient information with the required",
                 "fields Using access",
                 "6. Design a form in MS Access to view, add, delete and modify the patient record in",
                 "the database",
-                "7. Generating report and printing the reportfrom patient database",
+                "7. Generating report and printing the report from patient database",
                 "8. Creating invoice table using – MS Access",
                 "9. Drug information storage and retrieval using MS Access",
                 "10. Creating and working with queries in MS Access",
                 "11. Exporting Tables, Queries, Forms and Reports to web pages",
-                "12. Exporting Tables, Queries, Forms and Reports to XMLpages"
+                "12. Exporting Tables, Queries, Forms and Reports to XML pages"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "70",
@@ -3393,7 +3393,7 @@
               "description": "Official PCI syllabus content for BP301T Unit I (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Benzene and its derivatives A. Analytical, synthetic and other evidences in the derivation of structure of benzene, Orbital picture, resonance in benzene, aromatic characters, Huckel’srule B. Reactions of benzene-nitration, sulphonation, halogenation- reactivity, Friedel-Crafts alkylation-reactivity, limitations, Friedel-Crafts acylation.",
+                "Benzene and its derivatives A. Analytical, synthetic and other evidences in the derivation of structure of benzene, Orbital picture, resonance in benzene, aromatic characters, Huckel’s rule B. Reactions of benzene-nitration, sulphonation, halogenation- reactivity, Friedel-Crafts alkylation-reactivity, limitations, Friedel-Crafts acylation.",
                 "C. Substituents, effect of substituents on reactivity and orientation of mono substituted benzene compounds towards electrophilic substitution reaction D. Structure and uses of DDT, Saccharin, BHC and Chloramine"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -3530,7 +3530,7 @@
               "description": "Official PCI syllabus content for BP301T Unit V (07 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Cycloalkanes* Stabilities – Baeyer’s strain theory, limitation of Baeyer’s strain theory, Coulson and Moffitt’smodification, Sachse Mohr’s theory (Theory of strainless rings), reactions of cyclopropane and cyclobutane only"
+                "Cycloalkanes* Stabilities – Baeyer’s strain theory, limitation of Baeyer’s strain theory, Coulson and Moffitt’s modification, Sachse Mohr’s theory (Theory of strainless rings), reactions of cyclopropane and cyclobutane only"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "75",
@@ -3561,7 +3561,7 @@
       "prerequisites_notes": null,
       "scope": "The course deals with the various physica and physicochemical properties, and principles involved in dosage forms/formulations. Theory and practical components of the subject help the student to get a better insight into various areas of formulation research and development, and stability studies of pharmaceutical dosage forms.",
       "objectives": [
-        "Upon the completi on of the course student shall be able to",
+        "Upon the completion of the course student shall be able to",
         "Understand various physicochemical properties of drug molecules in the designing the dosage forms",
         "Know the principles of chemical kinetics & to use them for stability testing nad determination of expiry date of formulations",
         "Demonstrate use of physicochemical properties in the formulation development and evaluation of dosage forms."
@@ -3594,7 +3594,7 @@
               "description": "Official PCI syllabus content for BP302T Unit I (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Solubility of drugs: Solubility expressions, mechanisms of solute solvent interactions, ideal solubility parameters, solvati on & association, quantitative approach to the factors influencing solubility of drugs, diffusion principles in biological systems. Solubility of gas in liquids, solubility of liquids in liquids, (Binary solutions, ideal solutions) Raoult’s law, real solutions. Partially miscible liquids, Critical solution temperature and applications. Distribution law, its limitations and applications"
+                "Solubility of drugs: Solubility expressions, mechanisms of solute solvent interactions, ideal solubility parameters, solvation & association, quantitative approach to the factors influencing solubility of drugs, diffusion principles in biological systems. Solubility of gas in liquids, solubility of liquids in liquids, (Binary solutions, ideal solutions) Raoult’s law, real solutions. Partially miscible liquids, Critical solution temperature and applications. Distribution law, its limitations and applications"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "77",
@@ -3627,7 +3627,7 @@
               "description": "Official PCI syllabus content for BP302T Unit II (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "States of Matter and properties of matter: State of matter, changes in the state of matter, latent heats, vapour pressure, sublimati on critical point, eutectic mixtures, gases, aerosols – inhalers, relative humidity, liquid complexes, liquid crystals, glassy states, solid- crystalline, amorphous & polymorphism. Physicochemical properties of drug molecules: Refractive index, optical rotation, dielectric constant, dipole moment, dissociati on constant, determinations and applications"
+                "States of Matter and properties of matter: State of matter, changes in the state of matter, latent heats, vapour pressure, sublimation critical point, eutectic mixtures, gases, aerosols – inhalers, relative humidity, liquid complexes, liquid crystals, glassy states, solid- crystalline, amorphous & polymorphism. Physicochemical properties of drug molecules: Refractive index, optical rotation, dielectric constant, dipole moment, dissociation constant, determinations and applications"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "77",
@@ -3758,9 +3758,9 @@
       "scope": "Study of all categories of microorganisms especially for the production of alchol antibiotics, vaccines, vitamins, enzymes etc.",
       "objectives": [
         "Understand methods of identification, cultivation and preservation of various microorganisms",
-        "To understand the importance and implementati on of sterilization in pharmaceutical processing and industry",
+        "To understand the importance and implementation of sterilization in pharmaceutical processing and industry",
         "Learn sterility testing of pharmaceutical products.",
-        "Carried out microbiological standardizati on of Pharmaceuticals.",
+        "Carried out microbiological standardization of Pharmaceuticals.",
         "Understand the cell culture technology and its applications in pharmaceutical industries."
       ],
       "source_attribution": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17) (https://www.pci.gov.in/en/course-wise-regulations/)",
@@ -3828,7 +3828,7 @@
                 "Study of principle, procedure, merits, demerits and applications of physical, chemical gaseous, radiation and mechanical method of sterilization.",
                 "Evaluation of the efficiency of sterilization methods.",
                 "Equipments employed in large scale sterilization.",
-                "Sterilityindicators."
+                "Sterility indicators."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "80-81",
@@ -3862,8 +3862,8 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Study of morphology, classification, reproduction/replication and cultivation of Fungi and Viruses.",
-                "Classification and mode of action of disinfectants Factors influencing disinfection, antiseptics and their evaluation. For bacteriostatic and bactericidal actions Evaluation of b actericidal & Bacteriostatic.",
-                "Sterility testing of products (solids, liquids, ophthalmic and other sterile products) according to IP, BPand USP."
+                "Classification and mode of action of disinfectants Factors influencing disinfection, antiseptics and their evaluation. For bacteriostatic and bactericidal actions Evaluation of bactericidal & Bacteriostatic.",
+                "Sterility testing of products (solids, liquids, ophthalmic and other sterile products) according to IP, BP and USP."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "81",
@@ -3897,7 +3897,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Designing of aseptic area, laminar flow equipments; study of different sources of contamination in an aseptic area and methods of prevention, clean area classification.",
-                "Principles and methods of different microbiological assay. Methods for standardizati on of antibiotics, vitamins and amino acids.",
+                "Principles and methods of different microbiological assay. Methods for standardization of antibiotics, vitamins and amino acids.",
                 "Assessment of a new antibiotic."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -3963,13 +3963,13 @@
       "practical_hours": null,
       "assessment_details": "Internal Assessment: 25 (Sessional 15 [1 Hr] + Continuous Mode 10); End Semester Exam: 75 (3 Hr); Total: 100",
       "prerequisites_notes": null,
-      "scope": "This course is designed to imparta fundamental knowledge on the art and science of various unit operations used in pharmaceutical industry.",
+      "scope": "This course is designed to impart a fundamental knowledge on the art and science of various unit operations used in pharmaceutical industry.",
       "objectives": [
         "To know various unit operations used in Pharmaceutical industries.",
         "To understand the material handling techniques.",
         "To perform various processes involved in pharmaceutical manufacturing process.",
         "To carry out various test to prevent environmental pollution.",
-        "To appreciate and comprehend significance of plant lay out design for optimum use of resources.",
+        "To appreciate and comprehend significance of plant layout design for optimum use of resources.",
         "To appreciate the various preventive methods used for corrosion control in Pharmaceutical industries."
       ],
       "source_attribution": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17) (https://www.pci.gov.in/en/course-wise-regulations/)",
@@ -4000,7 +4000,7 @@
               "description": "Official PCI syllabus content for BP304T Unit I (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Flow of fluids: Types of manom eters, Reynolds number and its significance, Bernoulli’s theorem and its applications, Energy losses, Orifice meter, Venturimeter, Pitot tube and Rotometer.",
+                "Flow of fluids: Types of manometers, Reynolds number and its significance, Bernoulli’s theorem and its applications, Energy losses, Orifice meter, Venturimeter, Pitot tube and Rotometer.",
                 "Size Reduction: Objectives, Mechanisms & Laws governing size reduction, factors affecting size reduction, principles, construction, working, uses, merits and demerits of Hammer mill, ball mill, fluid energy mill, Edge runner mill & end runner mill.",
                 "Size Separation: Objectives, applications & mechanism of size separation, official standards of powders, sieves, size separation Principles, construction, working, uses, merits and demerits of Sieve shaker, cyclone separator, Air separator, Bag filter & elutriation tank."
               ],
@@ -4035,7 +4035,7 @@
               "description": "Official PCI syllabus content for BP304T Unit II (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Heat Transfer: Objectives, applications & Heat transfer mechanisms. Fourier’s law, Heat transfer by conduction, convecti on & radiation. Heat interchangers & heat exchangers.",
+                "Heat Transfer: Objectives, applications & Heat transfer mechanisms. Fourier’s law, Heat transfer by conduction, convection & radiation. Heat interchangers & heat exchangers.",
                 "Evaporation: Objectives, applications and factors influencing evaporation, differences between evaporation and other heat process. principles, construction, working, uses, merits and demerits of Steam jacketed kettle, horizontal tube evaporator, climbing film evaporator, forced circulation evaporator, multiple effect evaporator& Economy of multiple effect evaporator.",
                 "Distillation: Basic Principles and methodology of simple distillation, flash distillation, fractional distillation, distillation under reduced pressure, steam distillation & molecular distillation"
               ],
@@ -4071,7 +4071,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Drying: Objectives, applications & mechanism of drying process, measurements & applications of Equilibrium Moisture content, rate of drying curve. principles, construction, working, uses, merits and demerits of Tray dryer, drum dryer spray dryer, fluidized bed dryer, vacuum dryer, freeze dryer.",
-                "Mixing: Objectives, applications & factors affecting mixing, Difference between solid and liquid mixing, mechanism of solid mixing, liquids mixing and semisolids mixing. Principles, Construction, Working, uses, Merits and Demerits of Double cone blender, twin shell blender, ribbon blender, Sigma blade mixer, planetary mixers, Propellers, Turbines, Paddles & Silverson Emulsifie r,"
+                "Mixing: Objectives, applications & factors affecting mixing, Difference between solid and liquid mixing, mechanism of solid mixing, liquids mixing and semisolids mixing. Principles, Construction, Working, uses, Merits and Demerits of Double cone blender, twin shell blender, ribbon blender, Sigma blade mixer, planetary mixers, Propellers, Turbines, Paddles & Silverson Emulsifier,"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "84",
@@ -4201,26 +4201,26 @@
                 "I Experiments involving laboratory techniques",
                 "Recrystallization",
                 "Steam distillation",
-                "II Determination of following oil values (including standardizati on of reagents)",
+                "II Determination of following oil values (including standardization of reagents)",
                 "Acid value",
                 "Saponification value",
                 "Iodine value",
                 "III Preparation of compounds",
                 "Benzanilide/Phenyl benzoate/Acetanilide from Aniline/Phenol",
-                "/Aniline by acylati on reaction.",
+                "/Aniline by acylation reaction.",
                 "2, 4, 6-Tribromo aniline/Para bromo acetanilide from Aniline/",
-                "Acetanilide by halogenati on (Bromination) reaction.",
+                "Acetanilide by halogenation (Bromination) reaction.",
                 "5-Nitro salicylic acid/Meta di nitro benzene from Salicylic acid/",
                 "Nitro benzene by nitration reaction.",
                 "Benzoic acid from Benzyl chloride by oxidation reaction.",
                 "Benzoic acid/Salicylic acid from alkyl benzoate/alkyl salicylate by",
                 "hydrolysis reaction.",
-                "1-Phenyl azo-2-napthol from Aniline by diazotizati on and coupling",
+                "1-Phenyl azo-2-napthol from Aniline by diazotization and coupling",
                 "reactions.",
                 "Benzil from Benzoin by oxidation reaction.",
                 "Dibenzalacetone from Benzaldehyde by Claison Schmidt reaction",
                 "Cinnam mic acid from Benzaldehyde by Perkin reaction",
-                "P-Iodo benzoic acid from P-amino b enzoic acid"
+                "P-Iodo benzoic acid from P-amino benzoic acid"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "76",
@@ -4281,16 +4281,16 @@
                 "2. Determination of pKa value by Half Neutralization/ Henderson Hasselbalch",
                 "equation.",
                 "3. Determination of Partition co-efficient of benzoic acid in benzene and water",
-                "4. Determination of Partition co-efficient of Iodine in CCl4and water",
+                "4. Determination of Partition co-efficient of Iodine in CCl4 and water",
                 "5. Determination of % composition of NaCl in a solution using phenol-water system by",
                 "CST method",
                 "6. Determination of surface tension of given liquids by drop count and drop weight",
                 "method",
-                "7. Determination of HLBnumber of a surfactant by saponificati on method",
+                "7. Determination of HLB number of a surfactant by saponification method",
                 "8. Determination of Freundlich and Langmuir constants using activated charcoal",
                 "9. Determination of critical micellar concentration of surfactants",
                 "10. Determination of stability constant and donor acceptor ratio of PABA-Caffeine",
-                "complex bysolubility method",
+                "complex by solubility method",
                 "11. Determination of stability constant and donor acceptor ratio of Cupric-Glycine",
                 "complex by pH titration method"
               ],
@@ -4357,8 +4357,8 @@
                 "5. Isolation of pure culture of micro-organisms by multiple streak plate technique and other",
                 "techniques.",
                 "6. Microbiological assay of antibiotics by cup plate method and other methods",
-                "7. Motilitydetermination by Hanging drop method.",
-                "8. Sterilitytesting of pharmaceuticals.",
+                "7. Motility determination by Hanging drop method.",
+                "8. Sterility testing of pharmaceuticals.",
                 "9. Bacteriological analysis of water",
                 "10. Biochemical test."
               ],
@@ -4421,14 +4421,14 @@
                 "II. Steam distillation – To calculate the efficiency of steam distillation.",
                 "III. To determine the overall heat transfer coefficient by heat exchanger.",
                 "IV. Construction of drying curves (for calcium carbonate and starch).",
-                "V. Determination of moisture content and loss on d rying.",
-                "VI. Determination of humidity of air – i) From wet and dry bulb temperatures –use of Dew point method.",
+                "V. Determination of moisture content and loss on drying.",
+                "VI. Determination of humidity of air – i) From wet and dry bulb temperatures – use of Dew point method.",
                 "VII. Description of Construction working and application of Pharmaceutical Machinery such as rotary tablet machine, fluidized bed coater, fluid energy mill, dehumidifier.",
                 "VIII. Size analysis by sieving – To evaluate size distribution of tablet granulations – Construction of various size frequency curves including arithmetic",
-                "andlogarithmic probability plots.",
+                "and logarithmic probability plots.",
                 "IX. Size reduction: To verify the laws of size reduction using ball mill and determining Kicks, Rittinger’s, Bond’s coefficients, power requirement and critical speed of Ball Mill.",
                 "X. Demonstration of colloid mill, planetary mixer, fluidized bed dryer, freeze dryer",
-                "and such othermajor equipment.",
+                "and such other major equipment.",
                 "XI. Factors affecting Rate of Filtration and Evaporation (Surface area, Concentration",
                 "and Thickness/viscosity",
                 "XII. To study the effect of time on the Rate of Crystallization.",
@@ -4460,7 +4460,7 @@
       "practical_hours": null,
       "assessment_details": "Internal Assessment: 25 (Sessional 15 [1 Hr] + Continuous Mode 10); End Semester Exam: 75 (3 Hr); Total: 100",
       "prerequisites_notes": null,
-      "scope": "This subject impartsknowledge on stereo-chemical aspects of organic compounds and organic reactions, important named reactions, chemistry of important heterocyclic compounds. Italso emphasizes on medicinal and other uses of organic compounds.",
+      "scope": "This subject imparts knowledge on stereo-chemical aspects of organic compounds and organic reactions, important named reactions, chemistry of important heterocyclic compounds. It also emphasizes on medicinal and other uses of organic compounds.",
       "objectives": [
         "At the end of the course, the student shall be able to",
         "understand the methods of preparation and properties of organic compounds",
@@ -4495,7 +4495,7 @@
               "description": "Official PCI syllabus content for BP401T Unit I (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Stereoisomerism Optical isomerism – Optical activity, enantiomerism, diastereoisomerism, meso compounds Elements of symmetry, chiral and achiral molecules DL system of nomenclature of optical isomers, sequence rules, RS system of nomenclature of optical isomers Reactions of chiral molecules Racemic modificati on and resoluti on of racemic mixture.",
+                "Stereoisomerism Optical isomerism – Optical activity, enantiomerism, diastereoisomerism, meso compounds Elements of symmetry, chiral and achiral molecules DL system of nomenclature of optical isomers, sequence rules, RS system of nomenclature of optical isomers Reactions of chiral molecules Racemic modification and resolution of racemic mixture.",
                 "Asymmetric synthesis: partial and absolute"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -4530,7 +4530,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Geometrical isomerism Nomenclature of geometrical isomers (Cis Trans, EZ, Syn Anti systems)",
-                "Methods of determination of configurati on of geometrical isomers.",
+                "Methods of determination of configuration of geometrical isomers.",
                 "Conformational isomerism in Ethane, n-Butane and Cyclohexane. Stereoisomerism in biphenyl compounds (Atropisomerism) and conditions for optical activity.",
                 "Stereospecific and stereoselective reactions"
               ],
@@ -4595,7 +4595,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Synthesis, reactions and medicinal uses of following compounds/derivatives Pyrazole, Imidazole, Oxazole and Thiazole.",
-                "Pyridine, Quinoline, Isoquinoline, A cridine and Indole. Basicity of pyridine Synthesis and medicinal uses of Pyrimidine, Purine, azepines and their derivatives"
+                "Pyridine, Quinoline, Isoquinoline, Acridine and Indole. Basicity of pyridine Synthesis and medicinal uses of Pyrimidine, Purine, azepines and their derivatives"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "89",
@@ -4660,7 +4660,7 @@
       "practical_hours": null,
       "assessment_details": "Internal Assessment: 25 (Sessional 15 [1 Hr] + Continuous Mode 10); End Semester Exam: 75 (3 Hr); Total: 100",
       "prerequisites_notes": null,
-      "scope": "This subject is d esigned to impart fundamental knowledge on the structure, chemistry and therapeutic value of drugs. The subject emphasizes on structure activity relationships of drugs, importance of physicochemical properties and metabolism of drugs. The syllabus also emphasizes on chemical synthesis of important drugs under each class.",
+      "scope": "This subject is designed to impart fundamental knowledge on the structure, chemistry and therapeutic value of drugs. The subject emphasizes on structure activity relationships of drugs, importance of physicochemical properties and metabolism of drugs. The syllabus also emphasizes on chemical synthesis of important drugs under each class.",
       "objectives": [
         "understand the chemistry of drugs with respect to their pharmacological activity",
         "understand the drug metabolic pathways, adverse effect and therapeutic value of drugs",
@@ -4736,7 +4736,7 @@
                 "Indirect acting agents: Hydroxyamphetamine, Pseudoephedrine, Propylhexedrine.",
                 "Agents with mixed mechanism: Ephedrine, Metaraminol.",
                 "Adrenergic Antagonists: Alpha adrenergic blockers: Tolazoline*, Phentolamine, Phenoxybenzamine, Prazosin, Dihydroergotamine, Methysergide.",
-                "Beta a drenergic blockers: SAR of beta blockers, Propranolol*, Metibranolol, Atenolol, Betazolol, Bisoprolol, Esmolol, Metoprolol, Labetolol, Carvedilol."
+                "Beta adrenergic blockers: SAR of beta blockers, Propranolol*, Metibranolol, Atenolol, Betazolol, Bisoprolol, Esmolol, Metoprolol, Labetolol, Carvedilol."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "90-91",
@@ -4771,11 +4771,11 @@
               "syllabus_topics": [
                 "Cholinergic neurotransmitters: Biosynthesis and catabolism of acetylcholine.",
                 "Cholinergic receptors (Muscarinic & Nicotinic) and their distribution.",
-                "Parasympathomimetic agents: SAR of Parasympathomimetic agents Direct a cting agents: Acetylcholine, Carbachol*, Bethanechol, Methacholine, Pilocarpine.",
+                "Parasympathomimetic agents: SAR of Parasympathomimetic agents Direct acting agents: Acetylcholine, Carbachol*, Bethanechol, Methacholine, Pilocarpine.",
                 "Indirect acting/Cholinesterase inhibitors (Reversible & Irreversible): Physostigmine, Neostigmine*, Pyridostigmine, Edrophonium chloride, Tacrine hydrochloride, Ambenonium chloride, Isofluorphate, Echothiophate iodide, Parathione, Malathion.",
                 "Cholinesterase reactivator: Pralidoxime chloride.",
                 "Cholinergic Blocking agents: SAR of cholinolytic agents Solanaceous alkaloids and analogues: Atropine sulphate, Hyoscyamine sulphate, Scopolamine hydrobromide, Homatropine hydrobromide, Ipratropium bromide*.",
-                "Synthetic cholinergic blocking agents: Tropicamide, Cyclopentolate hydrochloride, Clidinium bromid e, Dicyclomine hydrochloride*, Glycopyrrolate, Methantheline b romide, Propantheline b romide, Benztropine mesylate, Orphenadrine citrate, Biperidine hydrochloride, Procyclidine hydrochloride*, Tridihexethyl chloride, Isopropamide iodide, Ethopropazine hydrochloride."
+                "Synthetic cholinergic blocking agents: Tropicamide, Cyclopentolate hydrochloride, Clidinium bromide, Dicyclomine hydrochloride*, Glycopyrrolate, Methantheline bromide, Propantheline bromide, Benztropine mesylate, Orphenadrine citrate, Biperidine hydrochloride, Procyclidine hydrochloride*, Tridihexethyl chloride, Isopropamide iodide, Ethopropazine hydrochloride."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "91",
@@ -4814,7 +4814,7 @@
                 "Fluro buterophenones: Haloperidol, Droperidol, Risperidone.",
                 "Beta amino ketones: Molindone hydrochloride.",
                 "Benzamides: Sulpieride.",
-                "C. Anticonvulsants: SAR of Anticonvulsants, mechanism of anticonvulsant action Barbiturates: Phenobarbitone, Methabarbital. Hydantoins: Phenytoin*, Mephenytoin, Ethotoin Oxazolidinediones: Trimethadione, Paramethadione Succinimides: Phensuximide, Methsuximide, Ethosuximide* Urea and monoacylureas: Phenacemide, Carbamazepine* Benzodiazepines: Clonazepam Miscellaneous: Primidone, Valproic acid , Gabapentin, Felbamate"
+                "C. Anticonvulsants: SAR of Anticonvulsants, mechanism of anticonvulsant action Barbiturates: Phenobarbitone, Methabarbital. Hydantoins: Phenytoin*, Mephenytoin, Ethotoin Oxazolidinediones: Trimethadione, Paramethadione Succinimides: Phensuximide, Methsuximide, Ethosuximide* Urea and monoacylureas: Phenacemide, Carbamazepine* Benzodiazepines: Clonazepam Miscellaneous: Primidone, Valproic acid, Gabapentin, Felbamate"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "91-92",
@@ -4880,7 +4880,7 @@
       "prerequisites_notes": null,
       "scope": "The course deals with the various physica and physicochemical properties, and principles involved in dosage forms/formulations. Theory and practical components of the subject help the student to get a better insight into various areas of formulation research and development, and stability studies of pharmaceutical dosage forms.",
       "objectives": [
-        "Upon the completi on of the course student shall be able to",
+        "Upon the completion of the course student shall be able to",
         "Understand various physicochemical properties of drug molecules in the designing the dosage forms",
         "Know the principles of chemical kinetics & to use them for stability testing nad determination of expiry date of formulations",
         "Demonstrate use of physicochemical properties in the formulation development and evaluation of dosage forms."
@@ -4914,7 +4914,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Colloidal dispersions: Classification of dispersed systems & their general characteristics, size & shapes of colloidal particles, classification of colloids & comparative account of their general properties. Optical, kinetic & electrical properties.",
-                "Effectof electrolytes, coacervation, peptization& protective action."
+                "Effect of electrolytes, coacervation, peptization& protective action."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "96",
@@ -4980,7 +4980,7 @@
               "description": "Official PCI syllabus content for BP403T Unit III (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Coarse dispersion: Suspension, interfacial properties of suspended particles, settling in suspensions, formulation of flocculated and deflocculated suspensions. Emulsions and theories of emulsification, microemulsi on and multiple emulsions; Stability of emulsions, preservation of emulsions, rheological properties of emulsions and emulsi on formulation by HLB method."
+                "Coarse dispersion: Suspension, interfacial properties of suspended particles, settling in suspensions, formulation of flocculated and deflocculated suspensions. Emulsions and theories of emulsification, microemulsion and multiple emulsions; Stability of emulsions, preservation of emulsions, rheological properties of emulsions and emulsion formulation by HLB method."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "96",
@@ -5013,7 +5013,7 @@
               "description": "Official PCI syllabus content for BP403T Unit IV (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Micromeretics: Particle size and distribution, mean particle size, number and weight distribution, particle number, methods for determining particle size by different methods, counting and separati on method, particle shape, specific surface, methods for determining surface area, permeability, adsorption, derived properties of powders, porosity, packing arrangement, densities, bulkiness & flow properties."
+                "Micromeretics: Particle size and distribution, mean particle size, number and weight distribution, particle number, methods for determining particle size by different methods, counting and separation method, particle shape, specific surface, methods for determining surface area, permeability, adsorption, derived properties of powders, porosity, packing arrangement, densities, bulkiness & flow properties."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "97",
@@ -5046,8 +5046,8 @@
               "description": "Official PCI syllabus content for BP403T Unit V (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Drug stability: Reaction kinetics: zero, pseudo-zero, first & second order, units of basic rate constants, determination of reaction order. Physical and chemical factors influencing the chemical degradati on of pharmaceutical product: temperature, solvent, ionic strength, dielectric constant, specific & general acid base catalysis, Simple numerical problems. Stabilization of medicinal agents against comm on reactions like hydrolysis & oxidation. Accelerated stability testing in expirati on dating of pharmaceutical dosage forms.",
-                "Photolytic degradati on and its preventi on"
+                "Drug stability: Reaction kinetics: zero, pseudo-zero, first & second order, units of basic rate constants, determination of reaction order. Physical and chemical factors influencing the chemical degradation of pharmaceutical product: temperature, solvent, ionic strength, dielectric constant, specific & general acid base catalysis, Simple numerical problems. Stabilization of medicinal agents against common reactions like hydrolysis & oxidation. Accelerated stability testing in expiration dating of pharmaceutical dosage forms.",
+                "Photolytic degradation and its prevention"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "97",
@@ -5076,13 +5076,13 @@
       "practical_hours": null,
       "assessment_details": "Internal Assessment: 25 (Sessional 15 [1 Hr] + Continuous Mode 10); End Semester Exam: 75 (3 Hr); Total: 100",
       "prerequisites_notes": null,
-      "scope": "The main purpose of the subject is to understand what drugs do to the living organisms and how the ir effects can be applied to therapeutics. The subject covers the information about the drugs like, mechanism of action, physiological and biochemical effects (pharmacodynamics) as well as absorption, distribution, metabolism and excretion (pharmacokinetics) along with the adverse effects, clinical uses, interactions, doses, contraindications and routes of administration of different classes of drugs.",
+      "scope": "The main purpose of the subject is to understand what drugs do to the living organisms and how their effects can be applied to therapeutics. The subject covers the information about the drugs like, mechanism of action, physiological and biochemical effects (pharmacodynamics) as well as absorption, distribution, metabolism and excretion (pharmacokinetics) along with the adverse effects, clinical uses, interactions, doses, contraindications and routes of administration of different classes of drugs.",
       "objectives": [
         "Understand the pharmacological actions of different categories of drugs",
         "Explain the mechanism of drug action at organ system/sub cellular/ macromolecular levels.",
-        "Apply the basic pharmacological knowledge in the preventi on and treatment of various diseases.",
+        "Apply the basic pharmacological knowledge in the prevention and treatment of various diseases.",
         "Observe the effect of drugs on animals by simulated experiments",
-        "Appreciate correlati on of pharmacology with other biomedical sciences"
+        "Appreciate correlation of pharmacology with other biomedical sciences"
       ],
       "source_attribution": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17) (https://www.pci.gov.in/en/course-wise-regulations/)",
       "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -5112,7 +5112,7 @@
               "description": "Official PCI syllabus content for BP404T Unit I (08 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "1. General Pharmacology a. Introduction to Pharmacology-Definition, historical landmarks and scope of pharmacology, nature and source of drugs, essential drugs concept and routes of drug administration, Agonists, antagonists(competitive and non competitive), spare receptors, addiction, tolerance, dependence, tachyphylaxis, idiosyncrasy, allergy. b. Pharmacokinetics-Membrane transport, absorption, distribution, metabolism and excretion of drugs .Enzyme induction, enzyme inhibition, kinetics of elimination"
+                "1. General Pharmacology a. Introduction to Pharmacology-Definition, historical landmarks and scope of pharmacology, nature and source of drugs, essential drugs concept and routes of drug administration, Agonists, antagonists(competitive and non competitive), spare receptors, addiction, tolerance, dependence, tachyphylaxis, idiosyncrasy, allergy. b. Pharmacokinetics-Membrane transport, absorption, distribution, metabolism and excretion of drugs. Enzyme induction, enzyme inhibition, kinetics of elimination"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "99",
@@ -5145,10 +5145,10 @@
               "description": "Official PCI syllabus content for BP404T Unit II (12 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "General Pharmacology a. Pharmacodynamics-Principles and mechanisms of drug action. Receptor theories and classification of receptors, regulation of receptors. drug receptors interactions signal transducti on mechanisms, G-protein–coupled receptors, ion channel receptor, transmembrane enzyme linked receptors, transmembrane JAK-STAT binding receptor and receptors that regulate transcripti on factors, dose response relationship, therapeutic index, combined effects of drugs and factors modifying drug action.",
+                "General Pharmacology a. Pharmacodynamics-Principles and mechanisms of drug action. Receptor theories and classification of receptors, regulation of receptors. drug receptors interactions signal transduction mechanisms, G-protein–coupled receptors, ion channel receptor, transmembrane enzyme linked receptors, transmembrane JAK-STAT binding receptor and receptors that regulate transcription factors, dose response relationship, therapeutic index, combined effects of drugs and factors modifying drug action.",
                 "b. Adverse drug reactions.",
                 "c. Drug interactions (pharmacokinetic and pharmacodynamic)",
-                "d. Drug discovery and clinical evaluation of new drugs-Drug discovery phase, preclinical e valuati on phase, clinical trial phase, phases of clinical trials and pharmacovigilance."
+                "d. Drug discovery and clinical evaluation of new drugs-Drug discovery phase, preclinical evaluation phase, clinical trial phase, phases of clinical trials and pharmacovigilance."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "99",
@@ -5257,7 +5257,7 @@
                 "3. Pharmacology of drugs acting on central nervous system a. Psychopharmacological agents: Antipsychotics, antidepressants, anti-anxiety agents, anti-manics and hallucinogens.",
                 "b. Drugs used in Parkinsons disease and Alzheimer’s disease.",
                 "c. CNS stimulants and nootropics.",
-                "d. Opioid an algesics and antagonists e. Drug addiction, drug abuse, tolerance and dependence."
+                "d. Opioid analgesics and antagonists e. Drug addiction, drug abuse, tolerance and dependence."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "100",
@@ -5291,7 +5291,7 @@
         "to know the techniques in the cultivation and production of crude drugs",
         "to know the crude drugs, their uses and chemical nature",
         "know the evaluation techniques for the herbal drugs",
-        "tocarryout themicroscopic and morphological evaluation of crude drugs"
+        "to carry out the microscopic and morphological evaluation of crude drugs"
       ],
       "source_attribution": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17) (https://www.pci.gov.in/en/course-wise-regulations/)",
       "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -5321,8 +5321,8 @@
               "description": "Official PCI syllabus content for BP405T Unit I (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Introduction to Pharmacognosy: (a) Definition, history, scope and development of Pharmacognosy (b) Sourcesof Drugs– Plants, Animals, Marine & Tissue culture (c) Organized drugs, unorganized drugs (dried latex, dried juices, dried extracts, gums and mucilages, oleoresins and oleo-gum-resins).",
-                "Classification of drugs: Alphabetical, morphological, taxonomical, chemical, pharmacological, chemo and sero taxonomical classification of drugs Quality control of Drugs of Natural Origin: Adulteration of drugs of natural origin. Evaluation by organoleptic, microscopic, physical, chemical and biological methods and properties. Quantitative microscopy of crude drugs including lycopodium spore method, leafconstants, camera lucida and diagrams of microscopic objectstoscale with camera lucida."
+                "Introduction to Pharmacognosy: (a) Definition, history, scope and development of Pharmacognosy (b) Sources of Drugs– Plants, Animals, Marine & Tissue culture (c) Organized drugs, unorganized drugs (dried latex, dried juices, dried extracts, gums and mucilages, oleoresins and oleo-gum-resins).",
+                "Classification of drugs: Alphabetical, morphological, taxonomical, chemical, pharmacological, chemo and sero taxonomical classification of drugs Quality control of Drugs of Natural Origin: Adulteration of drugs of natural origin. Evaluation by organoleptic, microscopic, physical, chemical and biological methods and properties. Quantitative microscopy of crude drugs including lycopodium spore method, leaf constants, camera lucida and diagrams of microscopic objects to scale with camera lucida."
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "103",
@@ -5390,7 +5390,7 @@
               "description": "Official PCI syllabus content for BP405T Unit III (07 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Plant tissue culture: Historical development of plant tissue culture, types of cultures, Nutritional requirements, growth and theirmaintenance.",
+                "Plant tissue culture: Historical development of plant tissue culture, types of cultures, Nutritional requirements, growth and their maintenance.",
                 "Applications of plant tissue culture in pharmacognosy.",
                 "Edible vaccines"
               ],
@@ -5425,7 +5425,7 @@
               "description": "Official PCI syllabus content for BP405T Unit IV (10 Hours).",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "Pharmacognosy in various systems of medicine: Role of Pharmacognosy in allopathy and traditional systems of medicine namely, Ayurveda, Unani, Siddha, Homeopathyand Chinese systems of medicine.",
+                "Pharmacognosy in various systems of medicine: Role of Pharmacognosy in allopathy and traditional systems of medicine namely, Ayurveda, Unani, Siddha, Homeopathy and Chinese systems of medicine.",
                 "Introduction to secondary metabolites: Definition, classification, properties and test for identification of Alkaloids, Glycosides, Flavonoids, Tannins, Volatile oil and Resins"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
@@ -5460,7 +5460,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Study of biological source, chemical nature and uses of drugs of natural origin containing following drugs Plant Products: Fibers- Cotton, Jute, Hemp Hallucinogens, Teratogens, Natural allergens Primary metabolites: General introduction, detailed study with respect to chemistry, sources, preparation, evaluation, preservation, storage, therapeutic used and commercial utility as Pharmaceutical Aids and/or Medicines for the following Primary metabolites: Carbohydrates: Acacia, Agar, Tragacanth, Honey Proteins and Enzymes: Gelatin, casein, proteolytic enzymes (Papain, bromelain, serratiopeptidase, urokinase, streptokinase, pepsin).",
-                "Lipids(Waxes, fats, fixed oils): Castor oil, Chaulmoogra oil, Wool Fat, Bees Wax Marine Drugs: Novel medicinal agentsfrom marine sources"
+                "Lipids(Waxes, fats, fixed oils): Castor oil, Chaulmoogra oil, Wool Fat, Bees Wax Marine Drugs: Novel medicinal agents from marine sources"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",
               "source_page": "104",
@@ -5598,9 +5598,9 @@
                 "3. Determination of bulk density, true density and porosity",
                 "4. Determine the angle of repose and influence of lubricant on angle of repose",
                 "5. Determination of viscosity of liquid using Ostwald’s viscometer",
-                "6. Determination sedimentation volume with e ffect of different suspending agent",
+                "6. Determination sedimentation volume with effect of different suspending agent",
                 "7. Determination sedimentation volume with effect of different concentration of single suspending agent",
-                "8. Determination of viscosity of semisolid by using Brookfield vi scometer",
+                "8. Determination of viscosity of semisolid by using Brookfield viscometer",
                 "9. Determination of reaction rate constant first order.",
                 "10. Determination of reaction rate constant second order",
                 "11. Accelerated stability studies"
@@ -5659,22 +5659,22 @@
               "order": 1,
               "title": "BP408P Official Practical Syllabus",
               "slug": "bp408p-practical-list",
-              "description": "Note: All labora to ry techniques and animal e xperiments are demonstrated by simulated experiments by softwares and videos",
+              "description": "Note: All laboratory techniques and animal experiments are demonstrated by simulated experiments by softwares and videos",
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "1. Introduction to experimental pharmacology.",
                 "2. Commonly used instruments in experimental pharmacology.",
-                "3. Study of comm on laboratory animals.",
+                "3. Study of common laboratory animals.",
                 "4. Maintenance of laboratory animals as per CPCSEA guidelines.",
                 "5. Common laboratory techniques. Blood withdrawal, serum and plasma separation, anesthetics and euthanasia used for animal studies.",
                 "6. Study of different routes of drugs administration in mice/rats.",
                 "7. Study of effect of hepatic microsomal enzyme inducers on the phenobarbitone sleeping",
                 "time in mice.",
-                "8. Effectof drugs on ciliary motility of frog oesophagus",
-                "9. Effectof drugs on rabbit eye.",
+                "8. Effect of drugs on ciliary motility of frog oesophagus",
+                "9. Effect of drugs on rabbit eye.",
                 "10. Effects of skeletal muscle relaxants using rota-rod apparatus.",
-                "11. Effectof drugs on locomotor activity using actophotometer.",
-                "12. Antico nvulsant effect of drugs by MES and PTZmethod.",
+                "11. Effect of drugs on locomotor activity using actophotometer.",
+                "12. Anticonvulsant effect of drugs by MES and PTZ method.",
                 "13. Study of stereotype and anti-catatonic activity of drugs on rats/mice.",
                 "14. Study of anxiolytic activity of drugs using rats/mice.",
                 "15. Study of local anesthetics by different methods"
@@ -5734,17 +5734,17 @@
               "description": "Official PCI practical syllabus for BP409P.",
               "is_official_syllabus": true,
               "syllabus_topics": [
-                "1. Analysis of crude drugs by chemical tests: (i)Tragaccanth (ii) Acacia (iii)Agar (iv)",
+                "1. Analysis of crude drugs by chemical tests: (i) Tragaccanth (ii) Acacia (iii) Agar (iv)",
                 "Gelatin (v) starch (vi) Honey(vii) Castor oil",
                 "2. Determination of stomatal number and index",
-                "3. Determination of vein islet number, vein isletterminati on and paliside ratio.",
+                "3. Determination of vein islet number, vein islet termination and paliside ratio.",
                 "4. Determination of size of starch grains, calcium oxalate crystals by eye piece",
                 "micrometer",
                 "5. Determination of Fiber length and width",
                 "6. Determination of number of starch grains by Lycopodium spore method",
                 "7. Determination of Ash value",
                 "8. Determination of Extractive values of crude drugs",
-                "9. Determination of moisturecontent of crude drugs",
+                "9. Determination of moisture content of crude drugs",
                 "10. Determination of swelling index and foaming"
               ],
               "source_document": "PCI Rules & Syllabus for the Bachelor of Pharmacy (B. Pharm) Course (2016–17)",

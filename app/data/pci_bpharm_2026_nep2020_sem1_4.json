@@ -572,7 +572,7 @@
                 "Elements and models of communication in healthcare. Types of",
                 "communication: interpersonal, group, mass, and telehealth",
                 "communication. Barriers to effective communication in clinical settings.",
-                "Active listening, questioning techniques, and empathy. Culturall y",
+                "Active listening, questioning techniques, and empathy. Culturally",
                 "appropriate and inclusive communication."
               ],
               "source_document": "PCI B.Pharm Syllabus 2026 (NEP 2020)",
@@ -3877,7 +3877,7 @@
                 "• Model coefficients and their interpretation",
                 "• Residuals and goodness-of-fit",
                 "• Performance metrics such as Mean Squared Error (MSE), Root Mean Squared Error (RMSE), R² score",
-                "• Implementation of regression models on pharmaceutical data ( e.g. dose–response relationships, predicting drug dissolution rates, estimating PK parameters), and demonstration of predictive modeling using python libraries such as sklearn"
+                "• Implementation of regression models on pharmaceutical data (e.g. dose–response relationships, predicting drug dissolution rates, estimating PK parameters), and demonstration of predictive modeling using python libraries such as sklearn"
               ],
               "source_document": "PCI B.Pharm Syllabus 2026 (NEP 2020)",
               "source_page": "114",
@@ -4579,7 +4579,7 @@
               "syllabus_topics": [
                 "Overview of drug discovery and evaluation of new drug",
                 "a) Brief discussion on drug discovery and preclinical evaluation of new drugs.",
-                "b) Human relevant screening techniques: Reconstructed human epidermis, organ-on- Chip model, skin irritancy test by reconstructed corneal epithelium, skin corrosivity testing by Direct Peptide Reactivity Assay.",
+                "b) Human relevant screening techniques: Reconstructed human epidermis, organ-on-Chip model, skin irritancy test by reconstructed corneal epithelium, skin corrosivity testing by Direct Peptide Reactivity Assay.",
                 "c) Advantages and disadvantages of in vitro and in silico Pharmacological screening and evaluation",
                 "Recent trends in pharmacology",
                 "a) Chronopharmacology: Introduction, biological clock, types of rhythms, hormones, diseases and drugs affected by circadian rhythm. Introduction to chrono kinetics and importance of chronotherapeutic and future scope.",
@@ -4800,7 +4800,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "Chemistry of five membered heterocycles",
-                "• IUPAC nomenclature and classification of heterocyclic compounds as per the Hansch- Widman system",
+                "• IUPAC nomenclature and classification of heterocyclic compounds as per the Hansch-Widman system",
                 "• Relative aromaticity and reactivity of pyrrole, furan and thiophene",
                 "• Study of synthesis of pyrrole (Paal – Knorr synthesis), furan (Feist-Bnary reaction), thiophene (Hinsberg synthesis) and Mechanism of Electrophilic substitution reactions of pyrrole, furan and thiophene",
                 "• Medicinal uses of drugs containing pyrrole (Ethosuximide, procyclidine), furan (Furosemide, Nitrofurazone) and thiophene (Cephaloridine, Clopidogrel)"
@@ -5617,7 +5617,7 @@
               "is_official_syllabus": true,
               "syllabus_topics": [
                 "(Minimum 12 experiments must be performed)",
-                "1. Prepare, purify and characterize melting point, recrystallization following organic compounds (Minimum of 04 aromatic and any two heterocyclic compounds with different chemical reactions) a. Benzanilide/phenyl benzoate/acetanilide from aniline/ phenol by acetylation/acylation reaction. b. 2,4,6-Tribromo aniline from aniline/para bromo acetanilide from Acetanilide by halogenation (Bromination) reaction. c. 5-Nitro salicylic acid f r o m salicylic acid / meta di-nitro benzene from nitro benzene by nitration reaction. d. Benzoic acid/ Salicylic acid from alkyl benzoate/ alkyl salicylate by hydrolysis reaction. e. 1-Phenyl-azo-2-napthol from aniline by diazotization and coupling reactions. f. Synthesis of 2,4,6- trinitrophenol by nitration reaction g. Synthesis of 3,5-dimethyl pyrazole from acetylacetone. h. Synthesis of benzimidazole from ortho phenylene diamine i. Preparation of benzophenone oxime.",
+                "1. Prepare, purify and characterize melting point, recrystallization following organic compounds (Minimum of 04 aromatic and any two heterocyclic compounds with different chemical reactions) a. Benzanilide/phenyl benzoate/acetanilide from aniline/ phenol by acetylation/acylation reaction. b. 2,4,6-Tribromo aniline from aniline/para bromo acetanilide from Acetanilide by halogenation (Bromination) reaction. c. 5-Nitro salicylic acid from salicylic acid / meta di-nitro benzene from nitro benzene by nitration reaction. d. Benzoic acid/ Salicylic acid from alkyl benzoate/ alkyl salicylate by hydrolysis reaction. e. 1-Phenyl-azo-2-napthol from aniline by diazotization and coupling reactions. f. Synthesis of 2,4,6-trinitrophenol by nitration reaction g. Synthesis of 3,5-dimethyl pyrazole from acetylacetone. h. Synthesis of benzimidazole from ortho phenylene diamine i. Preparation of benzophenone oxime.",
                 "2. Qualitative analysis of binary mixture of organic compounds (any two) (Acid + Neutral and Base + Neutral).",
                 "3. To draw and visualize 3D structures, calculate molecular properties and to draw Chemical reactions using software tools"
               ],
@@ -6730,7 +6730,7 @@
                 "d) National Health Mission (NHM): NRHM and NUHM – goals,",
                 "strategies, and impact on public health indicators.",
                 "e) Pharmacoepidemiology: Definition, aims, scope, and applications.",
-                "f) Measures of Disease Frequency and Distribution: Incidence, prevalence, endemic, epidemic, pande mic; morbidity and mortality rates, Odds ratio",
+                "f) Measures of Disease Frequency and Distribution: Incidence, prevalence, endemic, epidemic, pandemic; morbidity and mortality rates, Odds ratio",
                 "and relative risk.",
                 "g) Introduction to Biostatistics: Role in public health; types of data; basic",
                 "data presentation methods."
