@@ -42,6 +42,9 @@ MAX_PDF_UPLOAD_BYTES = 15 * 1024 * 1024  # 15 MB
 _SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _VALID_EXTRACTION_STATUSES = {"extracted", "partial", "flagged"}
 _VALID_VERIFICATION_STATUSES = {"source_verified", "flagged_for_review", "unverified"}
+_OFFICIAL_SYLLABUS_VERIFICATION_STATUSES = frozenset(
+    {"source_verified", "flagged_for_review"}
+)
 
 
 class CMSError(Exception):
@@ -2435,10 +2438,10 @@ class CMSService:
 
         topics_by_unit: dict[str, list[dict[str, Any]]] = {}
         for t in topics:
-            if t.get("archived") or t.get("curriculum_id") != track_id:
-                continue
-            ver = self._resolve_published_version(t, published_version_by_id)
-            if ver is None:
+            visible, ver = self._resolve_student_topic_visibility(
+                t, published_version_by_id, track_id
+            )
+            if not visible:
                 continue
             topic_node = self._format_published_topic_node(
                 t, ver, track_id, include_material=include_material
@@ -2485,6 +2488,55 @@ class CMSService:
             }
             for sem_num in (1, 2, 3, 4)
         ]
+
+    @staticmethod
+    def _is_verified_official_syllabus_topic(
+        topic: dict[str, Any],
+        track_id: str,
+    ) -> bool:
+        """
+        Explicit visibility rule for regulatory PCI syllabus records.
+        Verified official PCI syllabus structure and verbatim topic text are
+        student-visible within the assigned curriculum track without implying
+        faculty approval or exposing unpublished authored/AI material.
+        """
+        if topic.get("archived") or topic.get("curriculum_id") != track_id:
+            return False
+        if topic.get("current_review_status") in ("archived", "rejected"):
+            return False
+        if topic.get("is_official_syllabus") is not True:
+            return False
+        syllabus_items = topic.get("syllabus_topics")
+        if not isinstance(syllabus_items, list) or not any(
+            isinstance(item, str) and item.strip() for item in syllabus_items
+        ):
+            return False
+        if not _clean_optional_text(topic.get("source_document")):
+            return False
+        if not _clean_optional_text(topic.get("source_page")):
+            return False
+        if topic.get("verification_status") not in _OFFICIAL_SYLLABUS_VERIFICATION_STATUSES:
+            return False
+        return True
+
+    def _resolve_student_topic_visibility(
+        self,
+        topic: dict[str, Any],
+        published_version_by_id: dict[str, dict[str, Any]],
+        track_id: str,
+    ) -> tuple[bool, dict[str, Any] | None]:
+        if (
+            topic.get("archived")
+            or topic.get("curriculum_id") != track_id
+            or topic.get("current_review_status") == "archived"
+        ):
+            return False, None
+        ver = self._resolve_published_version(topic, published_version_by_id)
+        if ver is not None:
+            return True, ver
+        if self._is_verified_official_syllabus_topic(topic, track_id):
+            return True, None
+        return False, None
 
     @staticmethod
     def _index_published_versions(
@@ -2541,11 +2593,35 @@ class CMSService:
     def _format_published_topic_node(
         self,
         t: dict[str, Any],
-        ver: dict[str, Any],
+        ver: dict[str, Any] | None,
         track_id: str,
         *,
         include_material: bool,
     ) -> dict[str, Any]:
+        if ver is None:
+            return {
+                "id": t["topic_id"],
+                "slug": t["slug"],
+                "curriculumId": track_id,
+                "order": int(t.get("order", 1)),
+                "title": t["title"],
+                "description": t.get("description"),
+                "syllabusTopics": t.get("syllabus_topics") or [],
+                "isOfficialSyllabus": bool(t.get("is_official_syllabus", False)),
+                "sourceDocument": t.get("source_document"),
+                "sourcePage": t.get("source_page"),
+                "sourceUrl": t.get("source_url"),
+                "extractionStatus": t.get("extraction_status"),
+                "verificationStatus": t.get("verification_status"),
+                "contentVersion": None,
+                "reviewStatus": None,
+                "reviewer": None,
+                "lastReviewedAt": None,
+                "contentStatus": "official_syllabus",
+                "hasPublishedMaterial": False,
+                "material": None,
+            }
+
         reviewed_at = ver.get("reviewed_at")
         return {
             "id": t["topic_id"],
@@ -2561,7 +2637,6 @@ class CMSService:
             "sourceUrl": t.get("source_url"),
             "extractionStatus": t.get("extraction_status"),
             "verificationStatus": t.get("verification_status"),
-            "verificationNotes": t.get("verification_notes"),
             "contentVersion": ver.get("version_label") or str(ver.get("version_number", "1.0")),
             "reviewStatus": "published",
             "reviewer": ver.get("reviewer_uid"),
@@ -2569,6 +2644,7 @@ class CMSService:
                 reviewed_at.isoformat() if isinstance(reviewed_at, datetime) else reviewed_at
             ),
             "contentStatus": "verified",
+            "hasPublishedMaterial": True,
             "material": (
                 self._format_published_material(ver.get("content"))
                 if include_material
@@ -2594,7 +2670,6 @@ class CMSService:
             "sourceUrl": u.get("source_url"),
             "extractionStatus": u.get("extraction_status"),
             "verificationStatus": u.get("verification_status"),
-            "verificationNotes": u.get("verification_notes"),
         }
         if unit_topics is not None:
             node["topics"] = unit_topics
@@ -2628,7 +2703,6 @@ class CMSService:
             "sourceUrl": s.get("source_url"),
             "extractionStatus": s.get("extraction_status"),
             "verificationStatus": s.get("verification_status"),
-            "verificationNotes": s.get("verification_notes"),
             "isVerifiedCatalog": True,
         }
         if sub_units is not None:
@@ -2674,12 +2748,13 @@ class CMSService:
         }
         published_unit_topic_counts: dict[str, int] = {}
         for t in topics:
-            if t.get("archived") or t.get("curriculum_id") != track_id:
-                continue
             unit_id = t.get("unit_id")
             if unit_id not in active_unit_ids:
                 continue
-            if self._resolve_published_version(t, published_version_by_id) is None:
+            visible, _ver = self._resolve_student_topic_visibility(
+                t, published_version_by_id, track_id
+            )
+            if not visible:
                 continue
             published_unit_topic_counts[unit_id] = (
                 published_unit_topic_counts.get(unit_id, 0) + 1
@@ -2766,10 +2841,10 @@ class CMSService:
 
         topics_by_unit: dict[str, list[dict[str, Any]]] = {}
         for t in topics:
-            if t.get("archived") or t.get("curriculum_id") != track_id:
-                continue
-            ver = self._resolve_published_version(t, published_version_by_id)
-            if ver is None:
+            visible, ver = self._resolve_student_topic_visibility(
+                t, published_version_by_id, track_id
+            )
+            if not visible:
                 continue
             topics_by_unit.setdefault(t["unit_id"], []).append(
                 self._format_published_topic_node(
@@ -2850,10 +2925,10 @@ class CMSService:
 
         topic_nodes: list[dict[str, Any]] = []
         for t in topics:
-            if t.get("archived") or t.get("curriculum_id") != track_id:
-                continue
-            ver = self._resolve_published_version(t, published_version_by_id)
-            if ver is None:
+            visible, ver = self._resolve_student_topic_visibility(
+                t, published_version_by_id, track_id
+            )
+            if not visible:
                 continue
             topic_nodes.append(
                 self._format_published_topic_node(
@@ -2892,10 +2967,10 @@ class CMSService:
         published_version_by_id = self._index_published_versions(versions, track_id)
 
         for t in topic_docs:
-            if t.get("archived") or t.get("curriculum_id") != track_id:
-                continue
-            ver = self._resolve_published_version(t, published_version_by_id)
-            if ver is None:
+            visible, ver = self._resolve_student_topic_visibility(
+                t, published_version_by_id, track_id
+            )
+            if not visible:
                 continue
             unit = await self._subjects_or_unit_lookup(self._units, track_id, "unit_id", t["unit_id"])
             if unit is None or (unit_slug and unit.get("slug") != unit_slug.strip()):
@@ -2977,21 +3052,27 @@ class CMSService:
             topic_doc is None
             or topic_doc.get("archived")
             or topic_doc.get("curriculum_id") != track_id
+            or topic_doc.get("current_review_status") == "archived"
         ):
             raise CMSNotFoundError("Published topic was not found in the assigned curriculum.")
 
+        ver_doc: dict[str, Any] | None = None
         pub_ver_id = topic_doc.get("published_version_id")
-        if not pub_ver_id:
-            raise CMSNotFoundError("Published topic was not found in the assigned curriculum.")
-        ver_doc = await self._versions.find_one(
-            {"curriculum_id": track_id, "version_id": pub_ver_id}
-        )
-        if (
-            ver_doc is None
-            or ver_doc.get("topic_id") != topic_doc.get("topic_id")
-            or ver_doc.get("review_status") != "published"
-            or ver_doc.get("published_at") is None
-            or not (ver_doc.get("approved_by_uid") or ver_doc.get("reviewer_uid"))
+        if pub_ver_id:
+            candidate_ver = await self._versions.find_one(
+                {"curriculum_id": track_id, "version_id": pub_ver_id}
+            )
+            if (
+                candidate_ver is not None
+                and candidate_ver.get("topic_id") == topic_doc.get("topic_id")
+                and candidate_ver.get("review_status") == "published"
+                and candidate_ver.get("published_at") is not None
+                and (candidate_ver.get("approved_by_uid") or candidate_ver.get("reviewer_uid"))
+            ):
+                ver_doc = candidate_ver
+
+        if ver_doc is None and not self._is_verified_official_syllabus_topic(
+            topic_doc, track_id
         ):
             raise CMSNotFoundError("Published topic was not found in the assigned curriculum.")
 

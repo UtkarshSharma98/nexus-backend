@@ -148,6 +148,7 @@ def _seed_subject(
             "source_url": "https://www.pci.gov.in/en/course-wise-regulations/",
             "extraction_status": "extracted",
             "verification_status": "source_verified",
+            "verification_notes": "INTERNAL_SUBJECT_VERIFICATION_NOTE_MUST_STAY_HIDDEN",
             "archived": archived,
             "created_by_uid": "admin_1",
             "updated_by_uid": "admin_1",
@@ -174,6 +175,10 @@ def _seed_unit_topic_version(
     review_status: str = "published",
     archived: bool = False,
     with_notes: bool = True,
+    is_official_syllabus: bool = True,
+    verification_status: str = "source_verified",
+    source_document: str | None = "PCI Syllabus PDF",
+    source_page: str | None = "13",
 ) -> None:
     now = datetime(2026, 12, 10, 9, 5, tzinfo=timezone.utc)
     units.docs.append(
@@ -191,6 +196,7 @@ def _seed_unit_topic_version(
             "source_document": "PCI Syllabus PDF",
             "source_page": "13",
             "source_url": "https://www.pci.gov.in/en/course-wise-regulations/",
+            "verification_notes": "INTERNAL_UNIT_VERIFICATION_NOTE_MUST_STAY_HIDDEN",
             "archived": archived,
             "created_by_uid": "admin_1",
             "updated_by_uid": "admin_1",
@@ -211,13 +217,18 @@ def _seed_unit_topic_version(
             "order": 1,
             "title": topic_title,
             "description": f"PCI unit outline for {topic_title}",
-            "syllabus_topics": [f"Core subtopic A of {topic_title}", f"Core subtopic B of {topic_title}"],
-            "is_official_syllabus": True,
-            "source_document": "PCI Syllabus PDF",
-            "source_page": "13",
+            "syllabus_topics": (
+                [f"Core subtopic A of {topic_title}", f"Core subtopic B of {topic_title}"]
+                if is_official_syllabus
+                else []
+            ),
+            "is_official_syllabus": is_official_syllabus,
+            "source_document": source_document,
+            "source_page": source_page,
             "source_url": "https://www.pci.gov.in/en/course-wise-regulations/",
             "extraction_status": "extracted",
-            "verification_status": "source_verified",
+            "verification_status": verification_status,
+            "verification_notes": "INTERNAL_TOPIC_VERIFICATION_NOTE_MUST_STAY_HIDDEN",
             "archived": archived,
             "current_version_id": version_id,
             "published_version_id": published_version_id,
@@ -237,12 +248,18 @@ def _seed_unit_topic_version(
             "version_label": "1.0",
             "review_status": review_status,
             "approved_by_uid": "admin_2" if review_status == "published" else None,
-            "reviewer_uid": "admin_2" if review_status in ("published", "rejected") else None,
+            "reviewer_uid": "admin_2" if review_status in ("published", "rejected") else "internal_reviewer_secret",
+            "review_comment": "INTERNAL_VERSION_COMMENT_MUST_STAY_HIDDEN",
+            "change_summary": "INTERNAL_CHANGE_SUMMARY_MUST_STAY_HIDDEN",
             "reviewed_at": now if review_status == "published" else None,
             "published_at": now if review_status == "published" else None,
             "content": (
                 {
-                    "topic_introduction": f"Verified introduction for {topic_title}.",
+                    "topic_introduction": (
+                        f"Verified introduction for {topic_title}."
+                        if review_status == "published"
+                        else f"UNPUBLISHED_FACULTY_OR_AI_DRAFT_{topic_title}"
+                    ),
                     "learning_objectives": ["Understand fundamental principles"],
                     "detailed_explanation": ["Detailed clinical explanation."],
                     "definitions": [],
@@ -254,6 +271,7 @@ def _seed_unit_topic_version(
                     "revision_summary": [],
                     "related_topic_ids": [],
                     "references": ["PCI Regulations"],
+                    "ai_generated_notes": "UNPUBLISHED_AI_DRAFT_MUST_STAY_HIDDEN",
                 }
                 if with_notes
                 else {}
@@ -362,7 +380,7 @@ def study_hub_env(monkeypatch):
         curriculum_id="bpharm_2016_17",
         semester=1,
         code="BP103T",
-        name="Draft Pharmaceutics I",
+        name="Official Draft Pharmaceutics I",
         slug="bp103t-draft-pharmaceutics",
         credits=4,
     )
@@ -375,12 +393,83 @@ def study_hub_env(monkeypatch):
         subject_id="sub_leg_draft",
         unit_id="u_leg_draft",
         unit_slug="unit-1-draft",
-        unit_title="Draft Dosage Forms",
+        unit_title="Unit I: Official Dosage Forms",
         topic_id="top_leg_draft",
         topic_slug="draft-powders",
         topic_title="Draft Official PCI Entry",
         review_status="draft",
+        with_notes=True,  # Ensure unpublished draft faculty/AI notes stay private!
+        is_official_syllabus=True,
+        verification_status="source_verified",
+    )
+    reviews.docs.append(
+        {
+            "review_id": "rev_leg_draft_1",
+            "topic_id": "top_leg_draft",
+            "version_id": "ver_top_leg_draft",
+            "curriculum_id": "bpharm_2016_17",
+            "action": "request_revision",
+            "actor_uid": "internal_faculty_actor",
+            "comment": "INTERNAL_REVIEW_RECORD_COMMENT_MUST_STAY_HIDDEN",
+            "created_at": datetime(2026, 12, 10, 9, 10, tzinfo=timezone.utc),
+        }
+    )
+
+    _seed_subject(
+        subjects,
+        subject_id="sub_leg_authored_draft",
+        curriculum_id="bpharm_2016_17",
+        semester=1,
+        code="UV-199",
+        name="Unpublished Faculty Draft Notes",
+        slug="uv-199-authored-draft",
+        credits=2,
+    )
+    _seed_unit_topic_version(
+        units,
+        topics,
+        versions,
+        curriculum_id="bpharm_2016_17",
+        semester=1,
+        subject_id="sub_leg_authored_draft",
+        unit_id="u_leg_authored_draft",
+        unit_slug="unit-1-authored-draft",
+        unit_title="Unit I: Unpublished Notes",
+        topic_id="top_leg_authored_draft",
+        topic_slug="unpublished-authored-topic",
+        topic_title="Unpublished Authored Notes Topic",
+        review_status="draft",
+        with_notes=True,
+        is_official_syllabus=False,
+    )
+
+    _seed_subject(
+        subjects,
+        subject_id="sub_leg_unverified",
+        curriculum_id="bpharm_2016_17",
+        semester=1,
+        code="BP105T",
+        name="Unverified Official Draft",
+        slug="bp105t-unverified-draft",
+        credits=3,
+    )
+    _seed_unit_topic_version(
+        units,
+        topics,
+        versions,
+        curriculum_id="bpharm_2016_17",
+        semester=1,
+        subject_id="sub_leg_unverified",
+        unit_id="u_leg_unverified",
+        unit_slug="unit-1-unverified",
+        unit_title="Unit I: Unverified",
+        topic_id="top_leg_unverified",
+        topic_slug="unverified-pci-topic",
+        topic_title="Unverified Official PCI Draft",
+        review_status="draft",
         with_notes=False,
+        is_official_syllabus=True,
+        verification_status="unverified",
     )
 
     _seed_subject(
@@ -465,6 +554,14 @@ def study_hub_env(monkeypatch):
         admission_academic_year="2024-25",
         assigned_curriculum="bpharm_2016_17",
     )
+    _seed_user(
+        users,
+        uid="mod_1",
+        email="mod@uv.edu",
+        role="moderator",
+        admission_academic_year="2024-25",
+        assigned_curriculum="bpharm_2016_17",
+    )
 
     yield db
     main.app.dependency_overrides.clear()
@@ -514,19 +611,20 @@ def test_published_only_student_endpoints_and_track_isolation(study_hub_env, mon
     client = TestClient(main.app)
     headers = {"Authorization": "Bearer valid"}
 
-    # Semester subjects catalog: only published 2016-17 subjects returned (never draft/rejected/NEP)
+    # Semester subjects catalog: returns published + verified official PCI 2016-17 subjects
+    # (never non-official drafts, unverified drafts, rejected items, or NEP 2020)
     sem_resp = client.get("/api/curriculum/semesters/1/subjects?limit=1&offset=0", headers=headers)
     assert sem_resp.status_code == 200
     sem_data = sem_resp.json()
     assert sem_data["curriculum_id"] == "bpharm_2016_17"
-    assert sem_data["total"] == 2
+    assert sem_data["total"] == 3
     assert len(sem_data["subjects"]) == 1
     assert sem_data["subjects"][0]["code"] == "BP101T"
     assert sem_data["subjects"][0]["credits"] == 4
     assert sem_data["subjects"][0]["unitCount"] == 1
     assert sem_data["subjects"][0]["topicCount"] == 1
 
-    # Search filter works across code/name
+    # Search filter works across code/name including official PCI syllabus subjects
     search_resp = client.get(
         "/api/curriculum/semesters/1/subjects?search=analysis", headers=headers
     )
@@ -534,16 +632,94 @@ def test_published_only_student_endpoints_and_track_isolation(study_hub_env, mon
     assert search_resp.json()["total"] == 1
     assert search_resp.json()["subjects"][0]["code"] == "BP102T"
 
-    # Draft and rejected subjects return 404
+    # Verified official PCI syllabus entry in CMS draft status IS visible with provenance,
+    # WITHOUT leaking unpublished draft notes or implying faculty approval
+    official_sub = client.get(
+        "/api/curriculum/subjects/bp103t-draft-pharmaceutics", headers=headers
+    )
+    assert official_sub.status_code == 200
+    assert official_sub.json()["subject"]["code"] == "BP103T"
+
+    official_topic_res = client.get("/api/curriculum/topics/draft-powders", headers=headers)
+    assert official_topic_res.status_code == 200
+    ot = official_topic_res.json()["topic"]
+    assert ot["isOfficialSyllabus"] is True
+    assert ot["contentStatus"] == "official_syllabus"
+    assert ot["hasPublishedMaterial"] is False
+    assert ot["reviewStatus"] is None
+    assert ot["reviewer"] is None
+    assert ot["lastReviewedAt"] is None
+    assert ot["contentVersion"] is None
+    assert ot["material"] is None
+    assert ot["sourceDocument"] == "PCI Syllabus PDF"
+    assert ot["sourcePage"] == "13"
+    assert ot["sourceUrl"] == "https://www.pci.gov.in/en/course-wise-regulations/"
+    assert len(ot["syllabusTopics"]) == 2
+    assert "verificationNotes" not in ot
+    assert "verification_notes" not in ot
+
+    # Prove zero leakage of verificationNotes, reviewer identities, internal comments,
+    # or unpublished faculty/AI draft material across ALL official-only student endpoints
+    import json as _json
+
+    for ep in (
+        "/api/curriculum/my",
+        "/api/curriculum/semesters/1/subjects",
+        "/api/curriculum/subjects/bp103t-draft-pharmaceutics",
+        "/api/curriculum/subjects/bp103t-draft-pharmaceutics/units",
+        "/api/curriculum/units/unit-1-draft/topics",
+        "/api/curriculum/topics/draft-powders",
+    ):
+        ep_res = client.get(ep, headers=headers)
+        assert ep_res.status_code == 200
+        raw_payload = _json.dumps(ep_res.json())
+        assert "verificationNotes" not in raw_payload
+        assert "verification_notes" not in raw_payload
+        assert "INTERNAL_SUBJECT_VERIFICATION_NOTE_MUST_STAY_HIDDEN" not in raw_payload
+        assert "INTERNAL_UNIT_VERIFICATION_NOTE_MUST_STAY_HIDDEN" not in raw_payload
+        assert "INTERNAL_TOPIC_VERIFICATION_NOTE_MUST_STAY_HIDDEN" not in raw_payload
+        assert "INTERNAL_REVIEW_RECORD_COMMENT_MUST_STAY_HIDDEN" not in raw_payload
+        assert "INTERNAL_VERSION_COMMENT_MUST_STAY_HIDDEN" not in raw_payload
+        assert "INTERNAL_CHANGE_SUMMARY_MUST_STAY_HIDDEN" not in raw_payload
+        assert "internal_reviewer_secret" not in raw_payload
+        assert "internal_faculty_actor" not in raw_payload
+        assert "admin_1" not in raw_payload
+        assert "UNPUBLISHED_FACULTY_OR_AI_DRAFT" not in raw_payload
+        assert "UNPUBLISHED_AI_DRAFT_MUST_STAY_HIDDEN" not in raw_payload
+
+    # Provenance remains intact on subject, unit, and topic nodes
+    sub_body = official_sub.json()["subject"]
+    assert "verificationNotes" not in sub_body
+    assert sub_body["sourceDocument"] == "PCI Syllabus PDF"
+    assert sub_body["sourcePage"] == "12"
+    assert sub_body["sourceUrl"] == "https://www.pci.gov.in/en/course-wise-regulations/"
+    unit_body = official_topic_res.json()["unit"]
+    assert "verificationNotes" not in unit_body
+    assert unit_body["sourceDocument"] == "PCI Syllabus PDF"
+    assert unit_body["sourcePage"] == "13"
+    assert unit_body["sourceUrl"] == "https://www.pci.gov.in/en/course-wise-regulations/"
+
+    # Non-official authored drafts, unverified drafts, and rejected subjects stay 404
     assert (
-        client.get("/api/curriculum/subjects/bp103t-draft-pharmaceutics", headers=headers).status_code
+        client.get("/api/curriculum/subjects/uv-199-authored-draft", headers=headers).status_code
+        == 404
+    )
+    assert (
+        client.get("/api/curriculum/topics/unpublished-authored-topic", headers=headers).status_code
+        == 404
+    )
+    assert (
+        client.get("/api/curriculum/subjects/bp105t-unverified-draft", headers=headers).status_code
+        == 404
+    )
+    assert (
+        client.get("/api/curriculum/topics/unverified-pci-topic", headers=headers).status_code
         == 404
     )
     assert (
         client.get("/api/curriculum/subjects/bp104t-rejected-inorganic", headers=headers).status_code
         == 404
     )
-    assert client.get("/api/curriculum/topics/draft-powders", headers=headers).status_code == 404
     assert (
         client.get("/api/curriculum/topics/rejected-limit-tests", headers=headers).status_code
         == 404
@@ -647,10 +823,35 @@ def test_study_progress_persistence_track_isolated_and_rejects_drafts(
     assert loaded.json()["topics"]["top_leg_pub1"]["bookmarked"] is True
     assert loaded.json()["topics"]["top_leg_pub1"]["completed"] is True
 
-    # Rejects draft topic or cross-track NEP topic
+    # Persists progress on verified official PCI syllabus topic too
+    official_prog = client.put(
+        "/api/curriculum/progress/top_leg_draft",
+        json={"bookmarked": True},
+        headers=headers,
+    )
+    assert official_prog.status_code == 200
+    assert official_prog.json()["bookmarked"] is True
+
+    # Rejects non-official authored draft, unverified draft, rejected topic, or cross-track NEP topic
     assert (
         client.put(
-            "/api/curriculum/progress/top_leg_draft",
+            "/api/curriculum/progress/top_leg_authored_draft",
+            json={"bookmarked": True},
+            headers=headers,
+        ).status_code
+        == 404
+    )
+    assert (
+        client.put(
+            "/api/curriculum/progress/top_leg_unverified",
+            json={"bookmarked": True},
+            headers=headers,
+        ).status_code
+        == 404
+    )
+    assert (
+        client.put(
+            "/api/curriculum/progress/top_leg_rej",
             json={"bookmarked": True},
             headers=headers,
         ).status_code
@@ -691,4 +892,21 @@ def test_admin_catalog_preview_requires_admin_and_exposes_drafts_safely(
     assert cat.status_code == 200
     topic_statuses = {t["topic_id"]: t["current_review_status"] for t in cat.json()["topics"]}
     assert topic_statuses["top_leg_draft"] == "draft"
+    assert topic_statuses["top_leg_authored_draft"] == "draft"
     assert topic_statuses["top_leg_pub1"] == "published"
+
+    # Moderator cannot access admin CMS catalog
+    _mock_firebase(monkeypatch, uid="mod_1", email="mod@uv.edu", email_verified=True)
+    assert (
+        client.get("/api/admin/cms/catalog?curriculum_id=bpharm_2016_17", headers=headers).status_code
+        == 403
+    )
+
+    # Admin calling student curriculum endpoint stays scoped cleanly without leaking admin metadata
+    _mock_firebase(monkeypatch, uid="admin_1", email="admin@uv.edu", email_verified=True)
+    admin_my = client.get("/api/curriculum/my", headers=headers)
+    assert admin_my.status_code == 200
+    assert admin_my.json()["curriculum"]["curriculum_id"] == "bpharm_2016_17"
+    sem1_codes = [s["code"] for s in admin_my.json()["semesters"][0]["subjects"]]
+    assert "BP103T" in sem1_codes
+    assert "UV-199" not in sem1_codes

@@ -165,11 +165,47 @@ def test_official_pci_import_preview_commit_idempotent_and_draft_gated(cms_env, 
     assert rep_body["summary"]["skipped"]["subjects"] == 40
     assert first_leg_sub["description"] == "PRESERVED_CUSTOM_DESCRIPTION"
 
-    # Drafts are NEVER visible to students
+    # Verified Legacy student sees ALL 40 Legacy official PCI syllabus subjects (draft review status)
+    # without implying faculty approval or exposing NEP 2020 subjects
     _mock_firebase(monkeypatch, uid="student_leg", email="sleg@uv.test")
     before_pub = client.get("/api/curriculum/my", headers={"Authorization": "Bearer tok"})
     assert before_pub.status_code == 200
-    assert all(len(s["subjects"]) == 0 for s in before_pub.json()["semesters"])
+    leg_sems = before_pub.json()["semesters"]
+    assert sum(len(s["subjects"]) for s in leg_sems) == 40
+    assert all(sub["curriculumId"] == LEGACY_CURRICULUM_ID for sem in leg_sems for sub in sem["subjects"])
+    sample_topic = leg_sems[0]["subjects"][0]["units"][0]["topics"][0]
+    assert sample_topic["isOfficialSyllabus"] is True
+    assert sample_topic["contentStatus"] == "official_syllabus"
+    assert sample_topic["reviewStatus"] is None
+    assert sample_topic["material"] is None
+    assert sample_topic["sourceDocument"]
+    assert sample_topic["sourcePage"]
+    assert sample_topic["sourceUrl"].startswith("https://")
+    assert sample_topic["reviewer"] is None
+    assert "verificationNotes" not in sample_topic
+    assert "verification_notes" not in sample_topic
+    assert all(
+        "verificationNotes" not in sub
+        and "verification_notes" not in sub
+        and all(
+            "verificationNotes" not in u
+            and "verification_notes" not in u
+            and all("verificationNotes" not in t and "verification_notes" not in t and t["reviewer"] is None for t in u["topics"])
+            for u in sub["units"]
+        )
+        for sem in leg_sems
+        for sub in sem["subjects"]
+    )
+
+    # Verified NEP 2020 student sees ALL 50 NEP 2020 official PCI syllabus subjects (isolated from Legacy)
+    _mock_firebase(monkeypatch, uid="student_nep", email="snep@uv.test")
+    nep_before_pub = client.get("/api/curriculum/my", headers={"Authorization": "Bearer tok"})
+    assert nep_before_pub.status_code == 200
+    nep_sems = nep_before_pub.json()["semesters"]
+    assert sum(len(s["subjects"]) for s in nep_sems) == 50
+    assert all(sub["curriculumId"] == NEP2020_CURRICULUM_ID for sem in nep_sems for sub in sem["subjects"])
+    nep_codes = {sub["code"] for sem in nep_sems for sub in sem["subjects"]}
+    assert "BP411I" in nep_codes  # flagged_for_review official PCI entry remains visible
 
     # Submit, distinct reviewer approve, and publish one official Legacy topic (with NO study notes)
     target_topic = next(
@@ -197,17 +233,25 @@ def test_official_pci_import_preview_commit_idempotent_and_draft_gated(cms_env, 
     )
     assert pub_res.status_code == 200
 
-    # Legacy student now sees ONLY that published subject/topic with full PCI metadata & empty study notes
+    # Legacy student sees the published topic as verified + remaining 39 Legacy subjects as official_syllabus
     _mock_firebase(monkeypatch, uid="student_leg", email="sleg@uv.test")
     leg_stud = client.get("/api/curriculum/my", headers={"Authorization": "Bearer tok"})
     assert leg_stud.status_code == 200
     leg_sem1 = leg_stud.json()["semesters"][0]["subjects"]
-    assert len(leg_sem1) == 1
+    assert len(leg_sem1) >= 1
     pub_sub = leg_sem1[0]
     assert pub_sub["sourceDocument"]
     assert pub_sub["sourceUrl"].startswith("https://")
-    pub_top = pub_sub["units"][0]["topics"][0]
+    pub_top = next(
+        t
+        for s in leg_stud.json()["semesters"]
+        for sub in s["subjects"]
+        for u in sub["units"]
+        for t in u["topics"]
+        if t["id"] == target_topic["topic_id"]
+    )
     assert pub_top["isOfficialSyllabus"] is True
+    assert pub_top["contentStatus"] == "verified"
     assert len(pub_top["syllabusTopics"]) >= 1
     assert pub_top["material"]["mainExplanation"] == []
 
@@ -215,4 +259,8 @@ def test_official_pci_import_preview_commit_idempotent_and_draft_gated(cms_env, 
     _mock_firebase(monkeypatch, uid="student_nep", email="snep@uv.test")
     nep_stud = client.get("/api/curriculum/my", headers={"Authorization": "Bearer tok"})
     assert nep_stud.status_code == 200
-    assert all(len(s["subjects"]) == 0 for s in nep_stud.json()["semesters"])
+    assert all(
+        sub["curriculumId"] == NEP2020_CURRICULUM_ID
+        for s in nep_stud.json()["semesters"]
+        for sub in s["subjects"]
+    )

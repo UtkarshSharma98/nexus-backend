@@ -79,7 +79,8 @@ async def get_my_curriculum(
 ):
     """
     Return the authenticated student's backend-assigned B.Pharm curriculum track
-    and Semesters 1-4 populated strictly from approved & published CMS material.
+    and Semesters 1-4 populated from verified official PCI syllabus records
+    and approved & published CMS material.
     Safely indicates missing admission year instead of guessing a curriculum.
     """
     track = get_track_metadata(current_user.assigned_curriculum)
@@ -186,7 +187,7 @@ async def get_semester_subjects(
     limit: int = Query(default=50, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
 ):
-    """Return published subjects for one beta semester inside the student's assigned track."""
+    """Return student-visible subjects for one beta semester inside the student's assigned track."""
     track = _require_assigned_track(current_user)
     service = _require_cms_service(cms_service)
     try:
@@ -209,7 +210,7 @@ async def get_subject_detail(
     cms_service: Annotated[CMSService | None, Depends(get_optional_cms_service)],
     semester: int | None = Query(default=None, ge=1, le=4),
 ):
-    """Return a published subject and its ordered units/topics in the assigned track."""
+    """Return a student-visible subject and its ordered units/topics in the assigned track."""
     track = _require_assigned_track(current_user)
     service = _require_cms_service(cms_service)
     try:
@@ -230,7 +231,7 @@ async def get_subject_units(
     cms_service: Annotated[CMSService | None, Depends(get_optional_cms_service)],
     semester: int | None = Query(default=None, ge=1, le=4),
 ):
-    """Return ordered published units and syllabus topic outlines for a subject."""
+    """Return ordered student-visible units and official syllabus topic outlines for a subject."""
     track = _require_assigned_track(current_user)
     service = _require_cms_service(cms_service)
     try:
@@ -252,7 +253,7 @@ async def get_unit_topics(
     cms_service: Annotated[CMSService | None, Depends(get_optional_cms_service)],
     subject_slug: str | None = Query(default=None),
 ):
-    """Return published topics and official syllabus metadata inside a unit."""
+    """Return student-visible topics and official syllabus metadata inside a unit."""
     track = _require_assigned_track(current_user)
     service = _require_cms_service(cms_service)
     try:
@@ -275,7 +276,7 @@ async def get_topic_detail(
     unit_slug: str | None = Query(default=None),
     subject_slug: str | None = Query(default=None),
 ):
-    """Return published topic syllabus, provenance, and authored material if email-verified."""
+    """Return official syllabus, provenance, and published authored material if email-verified."""
     track = _require_assigned_track(current_user)
     service = _require_cms_service(cms_service)
     try:
@@ -327,7 +328,7 @@ async def update_study_progress(
     identity: Annotated[FirebaseIdentity, Depends(verify_firebase_identity)],
     cms_service: Annotated[CMSService | None, Depends(get_optional_cms_service)],
 ):
-    """Persist bookmark/completion state for a published topic in the student's assigned track."""
+    """Persist bookmark/completion state for a visible topic in the student's assigned track."""
     if identity.email_verified is not True:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
