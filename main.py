@@ -19,6 +19,7 @@ from app.routers.cms import router as cms_router
 from app.routers.curriculum import router as curriculum_router
 from app.routers.health import router as health_router
 from app.routers.identity import router as identity_router
+from app.routers.practice import router as practice_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -56,6 +57,7 @@ app.include_router(auth_otp_router)
 app.include_router(identity_router)
 app.include_router(curriculum_router)
 app.include_router(cms_router)
+app.include_router(practice_router)
 app.include_router(billing_router)
 if settings.legacy_rpg_routes_enabled:
     app.include_router(legacy_rpg_router)
